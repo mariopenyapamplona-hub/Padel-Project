@@ -1,0 +1,14 @@
+{
+  "series_name": "Táctica de pádel",
+  "handle": "@tu_usuario",
+  "start_date": "2026-12-11",
+  "voice": "es-ES-AlvaroNeural",
+  "rate": "+8%",
+  "music_volume": 0.1,
+  "base_hashtags": ["#padel", "#padeltips", "#tacticapadel", "#padelespaña", "#aprendepadel"],
+  "generator_model": "openai/gpt-4.1-mini",
+  "tiktok": {
+    "mode": "inbox",
+    "privacy_level": "SELF_ONLY"
+  }
+}

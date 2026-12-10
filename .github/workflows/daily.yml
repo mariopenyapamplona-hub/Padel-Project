@@ -1,0 +1,80 @@
+name: Vídeo diario de pádel
+
+on:
+  schedule:
+    - cron: "7 16 * * *"   # 17:07 en España (invierno) / 18:07 (verano). GitHub puede retrasarlo unos minutos.
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Número de episodio (vacío = el que toca hoy)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write   # crear la Release con el vídeo y guardar el registro
+  models: read      # IA gratuita de GitHub Models para escribir guiones nuevos
+
+concurrency:
+  group: daily-video
+  cancel-in-progress: false
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg espeak-ng
+          pip install -r requirements.txt
+
+      - name: Generar guion, voz y vídeo
+        id: make
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m src.daily ${{ inputs.episode && format('--episode {0}', inputs.episode) || '' }}
+
+      - name: Publicar en Releases (descarga del MP4)
+        if: steps.make.outputs.slug != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          slug="${{ steps.make.outputs.slug }}"
+          tag="ep$(printf '%03d' ${{ steps.make.outputs.episode }})"
+          gh release delete "$tag" -y --cleanup-tag 2>/dev/null || true
+          gh release create "$tag" "output/$slug.mp4" "output/$slug.txt" \
+            --title "Ep. ${{ steps.make.outputs.episode }} · ${{ steps.make.outputs.title }}" \
+            --notes-file "output/$slug.txt"
+
+      - name: Guardar el vídeo también como artefacto
+        if: steps.make.outputs.slug != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.make.outputs.slug }}
+          path: output/${{ steps.make.outputs.slug }}.*
+          retention-days: 30
+
+      - name: Subir a TikTok (si hay credenciales)
+        if: steps.make.outputs.slug != ''
+        continue-on-error: true
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+        run: python -m src.tiktok_upload "output/${{ steps.make.outputs.slug }}.json"
+
+      - name: Guardar guiones generados y registro
+        run: |
+          git config user.name "padel-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add episodes/
+          git diff --cached --quiet || git commit -m "Episodio ${{ steps.make.outputs.episode }}: ${{ steps.make.outputs.title }}"
+          git push
