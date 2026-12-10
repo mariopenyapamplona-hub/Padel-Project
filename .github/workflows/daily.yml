@@ -3,6 +3,13 @@ name: Vídeo diario de pádel
 on:
   schedule:
     - cron: "7 16 * * *"   # 17:07 en España (invierno) / 18:07 (verano). GitHub puede retrasarlo unos minutos.
+  push:              # también al cambiar guiones, ajustes o código (rehace el vídeo de hoy)
+    branches: [main]
+    paths:
+      - "config.json"
+      - "episodes/bank.json"
+      - "src/**"
+      - ".github/workflows/daily.yml"
   workflow_dispatch:
     inputs:
       episode:
