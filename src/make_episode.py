@@ -49,11 +49,12 @@ def validate(ep):
 
 def build_segments(ep, next_title):
     segs = [dict(s) for s in ep["segments"]]
-    outro = "Sígueme para no perderte el siguiente."
+    segs[0].setdefault("headline", ep.get("hook") or ep["title"])
+    outro = "Sígueme y lo pones en práctica en tu próximo partido."
     if next_title:
-        outro = f"Mañana: {next_title}. Sígueme para no perdértelo."
+        outro = f"Mañana: {next_title.replace('*', '')}. ¡Sígueme para no perdértelo!"
     segs.append({"play": segs[-1]["play"], "mirror": segs[-1].get("mirror", False),
-                 "text": outro, "caption": "SÍGUEME PARA MÁS", "caption_color": "green"})
+                 "text": outro, "headline": "*Sígueme* para el siguiente"})
     return segs
 
 
@@ -74,19 +75,33 @@ def concat_wavs(parts, out):
                 w.writeframes(b"\x00\x00" * pad)
 
 
-def mix_music(voice_wav, out, cfg):
-    music = sorted((ROOT / "assets" / "music").glob("*.mp3")) + sorted((ROOT / "assets" / "music").glob("*.wav"))
+def mix_music(voice_wav, out, cfg, seed=0):
+    mdir = ROOT / "assets" / "music"
+    music = sorted(mdir.glob("*.mp3")) + sorted(p for p in mdir.glob("*.wav"))
+    auto = None
+    if not music and cfg.get("auto_music", True):
+        from .music import make_beat
+        auto = Path(out).with_name("beat.wav")
+        make_beat(auto, seed=seed)
+        music = [auto]
     if not music:
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(voice_wav), str(out)], check=True)
         return None
-    track = random.Random(str(out)).choice(music)
-    vol = cfg.get("music_volume", 0.1)
+    track = random.Random(seed).choice(music)
+    vol = cfg.get("music_volume", 0.14)
     subprocess.run([
         "ffmpeg", "-y", "-loglevel", "error", "-i", str(voice_wav), "-stream_loop", "-1", "-i", str(track),
         "-filter_complex",
-        f"[1:a]volume={vol},afade=t=in:d=1[m];[0:a][m]amix=inputs=2:duration=first:dropout_transition=0[a]",
-        "-map", "[a]", str(out)], check=True)
-    return track.name
+        f"[1:a]volume={vol},afade=t=in:d=0.5[m];[0:a][m]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,"
+        "loudnorm=I=-14:TP=-1.5:LRA=11[a]",
+        "-map", "[a]", "-ar", "44100", str(out)], check=True)
+    return "base automática" if track == auto else track.name
+
+
+def series_label(ep, n, cfg):
+    if ep.get("series"):
+        return f"{ep['series'].upper()} · {ep['part']}" if ep.get("part") else ep["series"].upper()
+    return f"{cfg.get('series_name', 'Táctica de pádel').upper()} · EP {n}"
 
 
 def caption_text(ep, n, cfg):
@@ -98,7 +113,8 @@ def caption_text(ep, n, cfg):
             seen.add(t.lower())
             uniq.append(t)
     desc = ep.get("description") or ep["title"]
-    return f"{cfg.get('series_name', 'Táctica de pádel')} #{n}: {desc}\n\n{' '.join(uniq)}"
+    head = f"{ep['series']} ({ep['part']})" if ep.get("series") and ep.get("part") else f"Táctica de pádel #{n}"
+    return f"{head}: {desc.replace('*', '')}\n\n{' '.join(uniq)}"
 
 
 def make(n, out_dir=None, engine="auto"):
@@ -108,7 +124,7 @@ def make(n, out_dir=None, engine="auto"):
         raise SystemExit(f"No existe el episodio {n} (hay {len(eps)}).")
     ep = eps[n - 1]
     validate(ep)
-    next_title = eps[n]["title"] if n < len(eps) else None
+    next_title = (eps[n].get("next_teaser") or eps[n]["title"]) if n < len(eps) else None
     segs = build_segments(ep, next_title)
 
     out_dir = Path(out_dir or ROOT / "output")
@@ -122,7 +138,7 @@ def make(n, out_dir=None, engine="auto"):
         for i, s in enumerate(segs):
             wav = td / f"s{i:02d}.wav"
             engines.add(tts.synth(s["text"], wav, cfg.get("voice", "es-ES-AlvaroNeural"),
-                                  cfg.get("rate", "+8%"), engine))
+                                  cfg.get("rate", "+15%"), engine, cfg.get("pitch", "+4Hz")))
             d = tts.duration(wav) + GAP
             if i == len(segs) - 1:
                 d += 0.8  # cierre
@@ -134,14 +150,13 @@ def make(n, out_dir=None, engine="auto"):
         voice = td / "voice.wav"
         concat_wavs(parts, voice)
         audio = td / "audio.wav"
-        music = mix_music(voice, audio, cfg)
+        music = mix_music(voice, audio, cfg, seed=n)
         print(f"  voz: {', '.join(sorted(engines))}; música: {music or 'ninguna'}; duración: {start:.1f}s")
-        render_video(segs, f"{cfg.get('series_name', 'TÁCTICA DE PÁDEL').upper()} · EP {n}",
-                     ep["title"], cfg.get("handle", ""), audio, mp4)
+        render_video(segs, series_label(ep, n, cfg), cfg.get("handle", ""), audio, mp4)
 
     caption = caption_text(ep, n, cfg)
     (out_dir / f"{slug}.txt").write_text(caption + "\n", encoding="utf-8")
-    meta = {"episode": n, "title": ep["title"], "slug": slug, "video": mp4.name,
+    meta = {"episode": n, "title": ep["title"].replace("*", ""), "slug": slug, "video": mp4.name,
             "caption": caption, "voice_engine": sorted(engines), "duration_s": round(start, 1)}
     (out_dir / f"{slug}.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"  listo: {mp4}")

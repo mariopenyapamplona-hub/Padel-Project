@@ -116,7 +116,7 @@ PLAYS = {
         "ball": [(0.06, L, 1.9, 0.8), (0.55, 2.6, 18.9, 0.0, 6.5), (0.7, 2.8, 19.3, 1.0, 0.6), (0.92, 6.0, 2.0, 0.0, 5.0)],
         "arrows": [
             {"from": (R, A_NET), "to": (3.2, 18.2), "t": 0.18},
-            {"from": (L, A_NET), "to": (6.8, 17.2), "t": 0.18, "color": "white"},
+            {"from": (L, A_NET), "to": (6.8, 17.2), "t": 0.18, "color": "yellow"},
         ],
         "labels": [{"text": "¡CAMBIO!", "at": (5.0, 15.0), "t": 0.3, "color": "yellow"}],
     },
@@ -220,6 +220,86 @@ PLAYS = {
         "link": ("A1", "A2"),
     },
 }
+
+PLAYS.update({
+    "saque": {
+        "desc": "Saque cruzado desde detrás de la línea de saque; el que saca sube a la red y su compañero ya espera en ella.",
+        "players": [
+            (0, {"A1": (L, A_NET), "A2": (7.0, 17.6), "B1": (2.4, 1.8), "B2": (R, B_NET)}),
+            (0.4, {"A2": (7.0, 17.6)}),
+            (0.85, {"A2": (R, A_NET)}),
+        ],
+        "ball": [(0.0, 7.0, 17.9, 0.9), (0.08, 7.0, 17.9, 0.0, 0.0), (0.18, 7.0, 17.8, 0.7, 0.2),
+                 (0.5, 3.4, 5.0, 0.0, 0.9), (0.68, 2.6, 2.2, 0.9, 0.5)],
+        "arrows": [{"from": (7.0, 17.6), "to": (R, A_NET), "t": 0.45}],
+        "zones": [{"poly": [(0, 3.05), (5, 3.05), (5, 10), (0, 10)], "color": "green", "t": 0.15}],
+        "labels": [{"text": "CRUZADO", "at": (2.5, 6.5), "t": 0.45, "color": "green"}],
+        "secs": 2.6,
+    },
+    "resto_globo": {
+        "desc": "Al resto, en vez de pegar fuerte, globo por encima del rival que está en la red.",
+        "players": [
+            (0, {"A1": (2.8, 18.4), "A2": (R, 16.6), "B1": (L, B_NET), "B2": (7.2, 2.4)}),
+            (0.45, {"B2": (R, B_NET), "B1": (L, B_NET)}),
+            (0.9, {"B1": (3.0, 1.6), "A1": (L, 14.6), "A2": (R, 14.6)}),
+        ],
+        "ball": [(0.0, 7.2, 2.6, 0.8), (0.22, 3.0, 15.0, 0.0, 0.9), (0.33, 2.9, 17.9, 0.8, 0.5),
+                 (0.78, 2.8, 1.4, 0.0, 6.5), (0.86, 2.8, 0.6, 0.8, 0.5)],
+        "labels": [{"text": "GLOBO", "at": (5.0, 8.5), "t": 0.4, "color": "yellow"}],
+        "secs": 3.0,
+    },
+    "bandeja": {
+        "desc": "Nos tiran un globo estando en la red: bandeja profunda a la esquina para no perder la red.",
+        "players": [
+            (0, _m(POS_A_NET, POS_B_BACK)),
+            (0.2, _m(POS_A_NET, POS_B_BACK)),
+            (0.45, {"A1": (2.8, 15.0)}),
+            (0.9, {"A1": (L, A_NET)}),
+        ],
+        "ball": [(0.05, L, 1.9, 0.8), (0.48, 2.8, 15.2, 2.8, 4.5), (0.72, 8.8, 1.6, 0.0, 0.8), (0.82, 9.4, 0.3, 1.2, 0.4)],
+        "zones": [{"poly": [(6.5, 0), (10, 0), (10, 3.05), (6.5, 3.05)], "color": "green", "t": 0.45}],
+        "arrows": [{"from": (2.8, 15.0), "to": (L, A_NET), "t": 0.7}],
+        "labels": [{"text": "BANDEJA", "at": (2.8, 16.6), "t": 0.45, "color": "yellow"}],
+        "secs": 3.0,
+    },
+    "chiquita": {
+        "desc": "Desde el fondo, bola lenta y baja a los pies del rival que está en la red, y avanzamos.",
+        "players": [
+            (0, _m({"A1": (L, 17.6), "A2": (R, 17.6)}, POS_B_NET)),
+            (0.45, _m({"A1": (L, 17.6), "A2": (R, 17.6)})),
+            (0.9, {"A1": (L, 14.4), "A2": (R, 14.4), "B1": (L, 7.8)}),
+        ],
+        "ball": [(0.0, L, 7.4, 1.0), (0.2, 3.0, 15.6, 0.0, 0.6), (0.34, 2.8, 17.3, 0.6, 0.4),
+                 (0.72, 4.2, 8.4, 0.0, 0.8), (0.82, 4.0, 7.9, 0.2, 0.1)],
+        "zones": [{"poly": [(1.5, 7.0), (6.5, 7.0), (6.5, 9.6), (1.5, 9.6)], "color": "green", "t": 0.5}],
+        "arrows": [{"from": (L, 17.6), "to": (L, 14.4), "t": 0.6}, {"from": (R, 17.6), "to": (R, 14.4), "t": 0.6}],
+        "labels": [{"text": "A LOS PIES", "at": (4.0, 5.6), "t": 0.6, "color": "green"}],
+        "secs": 3.0,
+    },
+    "zonas_pareja": {
+        "desc": "Cada jugador cubre su zona: la bola que va a tu lado es tuya; no le quites la bola a tu compañero.",
+        "players": [
+            (0, _m(POS_A_BACK, POS_B_NET)),
+            (0.35, _m(POS_A_BACK, POS_B_NET)),
+            (0.6, {"A1": (3.0, 17.4)}),
+        ],
+        "ball": [(0.05, R, 7.4, 1.1), (0.4, 3.2, 15.4, 0.0, 0.7), (0.58, 3.0, 17.2, 0.8, 0.4), (0.9, 5.0, 2.2, 0.0, 4.0)],
+        "zones": [
+            {"poly": [(0, 10.5), (4.8, 10.5), (4.8, 20), (0, 20)], "color": "green", "t": 0.05},
+            {"poly": [(5.2, 10.5), (10, 10.5), (10, 20), (5.2, 20)], "color": "red", "t": 0.05},
+        ],
+        "labels": [{"text": "TU ZONA", "at": (2.4, 14.0), "t": 0.1, "color": "green"},
+                   {"text": "SU ZONA", "at": (7.6, 14.0), "t": 0.1, "color": "red"}],
+        "secs": 3.0,
+    },
+})
+
+SECS = {"neutral_red": 2.6, "neutral_fondo": 2.6, "globo_y_subir": 3.2, "subir_juntos": 2.4,
+        "subir_separados": 3.0, "globo_rival_bajar": 3.4, "cambio_de_lado": 3.4, "bajada_pared": 2.8,
+        "bajada_pared_pies": 2.8, "bajada_pared_globo": 3.2, "globo_defensivo": 3.4, "globo_corto": 3.0,
+        "volea_profunda": 2.4, "por_el_centro": 2.6}
+for _k, _v in SECS.items():
+    PLAYS[_k].setdefault("secs", _v)
 
 
 def mirror_play(play):

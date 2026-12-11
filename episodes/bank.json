@@ -1,256 +1,891 @@
 [
-  {
-    "slug": "subir-con-el-globo",
-    "title": "La mejor forma de subir a la red",
-    "description": "El globo es tu billete para subir a la red",
-    "hashtags": ["#globo", "#red"],
-    "segments": [
-      {"play": "neutral_fondo", "text": "¿Siempre acabas defendiendo en el fondo? Te enseño a subir a la red sin regalar puntos.", "caption": "QUIEN TIENE LA RED, MANDA"},
-      {"play": "globo_y_subir", "text": "La clave es el globo. Cuando pasa por encima de los rivales, ellos tienen que darse la vuelta.", "caption": "GLOBO = TIEMPO"},
-      {"play": "globo_y_subir", "mirror": true, "text": "Ese es tu momento: subís los dos a la vez mientras ellos corren hacia atrás.", "caption": "SUBID MIENTRAS CORREN"},
-      {"play": "neutral_red", "text": "Y ahora sois vosotros los que atacáis desde la red.", "caption": "¡RED CONQUISTADA!", "caption_color": "green"}
-    ]
-  },
-  {
-    "slug": "la-cuerda-imaginaria",
-    "title": "Subid juntos: la cuerda imaginaria",
-    "description": "Imagina una cuerda entre tu compañero y tú",
-    "hashtags": ["#parejapadel", "#red"],
-    "segments": [
-      {"play": "subir_separados", "text": "Este es el error que más puntos regala en pádel: subir solo a la red.", "caption": "ERROR TÍPICO", "caption_color": "red"},
-      {"play": "subir_separados", "text": "Se abre un hueco en diagonal entre los dos y el rival solo tiene que meter la bola ahí.", "caption": "EL HUECO DIAGONAL", "caption_color": "red"},
-      {"play": "subir_juntos", "text": "Imagina que vas atado a tu compañero con una cuerda de tres o cuatro metros. Si uno sube, sube el otro.", "caption": "LA CUERDA IMAGINARIA"},
-      {"play": "neutral_red", "text": "Juntos en la red cerráis el centro y no dejáis huecos.", "caption": "SIN HUECOS", "caption_color": "green"}
-    ]
-  },
-  {
-    "slug": "cuando-no-subir",
-    "title": "Cuándo NO debes subir a la red",
-    "description": "Subir a la red no siempre es buena idea",
-    "hashtags": ["#globo", "#errorespadel"],
-    "segments": [
-      {"play": "globo_corto", "text": "Tiras un globo, subes a la red... y te rematan. ¿Qué ha pasado?", "caption": "¿TE SUENA?", "caption_color": "red"},
-      {"play": "globo_corto", "mirror": true, "text": "El globo se quedó corto. Si el rival puede rematar desde su sitio, no subas: quédate atrás y defiende.", "caption": "GLOBO CORTO: NO SUBAS", "caption_color": "red"},
-      {"play": "globo_y_subir", "text": "Sube solo cuando el globo pase al rival y le obligue a darse la vuelta.", "caption": "GLOBO PROFUNDO: SUBE", "caption_color": "green"},
-      {"play": "neutral_fondo", "text": "Mira primero al rival y decide después. Esa pausa te ahorra muchos puntos.", "caption": "MIRA ANTES DE SUBIR"}
-    ]
-  },
-  {
-    "slug": "bajar-de-la-red",
-    "title": "Cómo bajar de la red ante un globo",
-    "description": "Bajar de la red también se entrena",
-    "hashtags": ["#globo", "#defensa"],
-    "segments": [
-      {"play": "neutral_red", "text": "Estás en la red y el rival te tira un globo que no llegas a rematar. ¿Qué hacéis?", "caption": "GLOBO DEL RIVAL"},
-      {"play": "globo_rival_bajar", "text": "Bajáis los dos juntos al fondo. Nada de que uno corra y el otro se quede mirando en la red.", "caption": "BAJAD JUNTOS"},
-      {"play": "globo_rival_bajar", "mirror": true, "text": "Deja botar la bola, espera la pared y devuelve con otro globo o una bola tranquila.", "caption": "DEJA BOTAR"},
-      {"play": "globo_y_subir", "text": "Y con un buen globo, volvéis a subir. El pádel es subir y bajar sin parar.", "caption": "SUBIR Y BAJAR", "caption_color": "green"}
-    ]
-  },
-  {
-    "slug": "el-cambio-de-lado",
-    "title": "El cambio de lado: cuándo cruzar",
-    "description": "Cuando te pasan con un globo, cruza",
-    "hashtags": ["#parejapadel", "#globo"],
-    "segments": [
-      {"play": "neutral_red", "text": "El globo va por encima de ti y tú estás de espaldas a la bola. ¿Quién la coge?", "caption": "¿QUIÉN VA?"},
-      {"play": "cambio_de_lado", "text": "Tu compañero. Él la ve venir de frente, así que cruza en diagonal a por ella.", "caption": "CRUZA EL COMPI"},
-      {"play": "cambio_de_lado", "text": "Y tú cambias de lado para cubrir su hueco. Así nunca queda media pista vacía.", "caption": "TÚ CAMBIAS DE LADO"},
-      {"play": "cambio_de_lado", "mirror": true, "text": "Avísalo en voz alta: cambio. Si no habláis, os chocáis o no va ninguno.", "caption": "¡GRITA \"CAMBIO\"!", "caption_color": "green"}
-    ]
-  },
-  {
-    "slug": "bajada-de-pared-basica",
-    "title": "La bajada de pared, explicada fácil",
-    "description": "Ataca la bola que sale alta de la pared",
-    "hashtags": ["#bajadadepared", "#pared"],
-    "segments": [
-      {"play": "neutral_fondo", "text": "Hay un golpe que convierte tu defensa en ataque: la bajada de pared.", "caption": "DEFENSA → ATAQUE"},
-      {"play": "bajada_pared", "text": "La bola bota, pega en la pared de fondo y sale alta. No te pegues al cristal: déjala salir.", "caption": "DEJA QUE SALGA"},
-      {"play": "bajada_pared", "text": "Golpéala de arriba abajo, con el cuerpo de lado, cuando empiece a caer.", "caption": "DE ARRIBA ABAJO"},
-      {"play": "bajada_pared", "mirror": true, "text": "Funciona igual desde los dos lados. Practícala con drive y con revés.", "caption": "DRIVE Y REVÉS", "caption_color": "green"}
-    ]
-  },
-  {
-    "slug": "bajada-a-los-pies",
-    "title": "Bajada de pared: apunta a los pies",
-    "description": "La mejor dirección de una bajada de pared",
-    "hashtags": ["#bajadadepared", "#ataque"],
-    "segments": [
-      {"play": "bajada_pared", "text": "Has hecho una bajada de pared potente... y el rival te la volea sin problema. ¿Por qué?", "caption": "¿POTENCIA? NO SIEMPRE", "caption_color": "red"},
-      {"play": "bajada_pared_pies", "text": "Porque la dirección importa más que la fuerza. Busca los pies del rival que está en la red.", "caption": "A LOS PIES"},
-      {"play": "bajada_pared_pies", "mirror": true, "text": "Una bola baja a los pies le obliga a levantarla, y esa bola levantada te la comes tú.", "caption": "LE OBLIGAS A SUBIRLA", "caption_color": "green"},
-      {"play": "subir_juntos", "text": "Y si la levanta, aprovecha para subir a la red con tu compañero.", "caption": "Y SUBÍS"}
-    ]
-  },
-  {
-    "slug": "bajada-o-globo",
-    "title": "Bajada de pared o globo: cómo decidir",
-    "description": "No todas las bolas de pared se atacan",
-    "hashtags": ["#bajadadepared", "#globo"],
-    "segments": [
-      {"play": "bajada_pared_globo", "text": "No todas las bolas que salen de la pared se pueden atacar.", "caption": "NO SIEMPRE SE ATACA", "caption_color": "red"},
-      {"play": "bajada_pared", "text": "Si sale alta, por encima de tu hombro, es bajada de pared.", "caption": "ALTA → BAJADA", "caption_color": "green"},
-      {"play": "bajada_pared_globo", "text": "Si sale baja o pegada al cristal, no la fuerces. Juega un globo y gana tiempo.", "caption": "BAJA → GLOBO"},
-      {"play": "globo_y_subir", "text": "Con ese globo, a lo mejor sois vosotros los que acabáis subiendo a la red.", "caption": "PACIENCIA = PUNTOS"}
-    ]
-  },
-  {
-    "slug": "globo-defensivo",
-    "title": "El globo defensivo que te salva el punto",
-    "description": "Cuando te atacan, el globo te da aire",
-    "hashtags": ["#globo", "#defensa"],
-    "segments": [
-      {"play": "neutral_fondo", "text": "Te están atacando desde la red y no paras de correr. Necesitas aire.", "caption": "TE ESTÁN ATACANDO", "caption_color": "red"},
-      {"play": "globo_defensivo", "text": "Tira un globo alto. Cuanto más alto, más tiempo tienes para colocarte.", "caption": "ALTO = TIEMPO"},
-      {"play": "globo_defensivo", "mirror": true, "text": "El rival tiene que retroceder y vosotros podéis dar unos pasos hacia delante.", "caption": "ELLOS ATRÁS, VOSOTROS ADELANTE", "caption_color": "green"},
-      {"play": "globo_y_subir", "text": "Si el globo es bueno de verdad, subid directamente a la red.", "caption": "Y SI ES BUENO... ¡A LA RED!"}
-    ]
-  },
-  {
-    "slug": "globo-profundo",
-    "title": "El secreto del globo: profundidad",
-    "description": "Un globo corto es un regalo para el rival",
-    "hashtags": ["#globo", "#tecnicapadel"],
-    "segments": [
-      {"play": "globo_corto", "text": "Un globo corto es un regalo: el rival remata sin moverse.", "caption": "GLOBO CORTO = REMATE", "caption_color": "red"},
-      {"play": "globo_y_subir", "text": "Apunta a botar cerca del fondo, a uno o dos metros de la pared.", "caption": "BOTE CERCA DEL FONDO"},
-      {"play": "globo_y_subir", "mirror": true, "text": "Mejor un poco largo que corto. Si se pasa, a veces el cristal la devuelve; si se queda corto, te rematan.", "caption": "MEJOR LARGO QUE CORTO", "caption_color": "green"},
-      {"play": "neutral_red", "text": "Y en cuanto pase al rival, ya sabes: subid juntos.", "caption": "PASA → SUBÍS"}
-    ]
-  },
-  {
-    "slug": "globo-cruzado-o-paralelo",
-    "title": "Globo cruzado o paralelo",
-    "description": "Hacia dónde tirar el globo",
-    "hashtags": ["#globo", "#tacticas"],
-    "segments": [
-      {"play": "neutral_fondo", "text": "¿Hacia dónde tiras el globo? La dirección cambia el punto.", "caption": "¿CRUZADO O PARALELO?"},
-      {"play": "globo_y_subir", "text": "El globo cruzado recorre más pista, así que tienes más margen para que no se vaya fuera.", "caption": "CRUZADO: MÁS MARGEN", "caption_color": "green"},
-      {"play": "globo_y_subir", "mirror": true, "text": "El paralelo llega antes y sorprende, pero el margen es menor. Úsalo cuando el rival esté muy pegado a la red.", "caption": "PARALELO: SORPRESA"},
-      {"play": "neutral_red", "text": "Si dudas, cruzado. Es la opción más segura.", "caption": "EN LA DUDA, CRUZADO"}
-    ]
-  },
-  {
-    "slug": "volea-profunda",
-    "title": "Volea profunda para no perder la red",
-    "description": "Así se mantiene la red",
-    "hashtags": ["#volea", "#red"],
-    "segments": [
-      {"play": "neutral_red", "text": "Subir a la red cuesta mucho. Ahora toca no perderla.", "caption": "MANTÉN LA RED"},
-      {"play": "volea_profunda", "text": "Volea profunda, hacia el fondo rival. Así no pueden dar un paso adelante.", "caption": "VOLEA AL FONDO", "caption_color": "green"},
-      {"play": "volea_profunda", "mirror": true, "text": "No busques el ganador en cada volea. Busca que la siguiente bola sea más fácil para ti.", "caption": "CONSTRUYE EL PUNTO"},
-      {"play": "neutral_red", "text": "Paciencia en la red y el punto acaba llegando.", "caption": "PACIENCIA"}
-    ]
-  },
-  {
-    "slug": "por-el-centro",
-    "title": "Por el centro: la táctica más segura",
-    "description": "La bola al centro genera dudas",
-    "hashtags": ["#tacticas", "#parejapadel"],
-    "segments": [
-      {"play": "neutral_red", "text": "Si no sabes dónde tirar, hay una respuesta que casi nunca falla: el centro.", "caption": "¿DUDAS? CENTRO"},
-      {"play": "por_el_centro", "text": "Entre los dos rivales aparece la duda: ¿mía o tuya? Y de la duda sale el error.", "caption": "PROVOCA LA DUDA"},
-      {"play": "por_el_centro", "mirror": true, "text": "Además, la bola va lejos de las paredes laterales, así que el riesgo de mandarla fuera es mínimo.", "caption": "MENOS RIESGO", "caption_color": "green"},
-      {"play": "neutral_red", "text": "Centro, centro y centro. Hasta que te den algo mejor.", "caption": "CENTRO, CENTRO, CENTRO"}
-    ]
-  },
-  {
-    "slug": "subir-tras-bajada",
-    "title": "Bajada de pared y a la red",
-    "description": "Encadena bajada de pared y subida",
-    "hashtags": ["#bajadadepared", "#red"],
-    "segments": [
-      {"play": "bajada_pared_pies", "text": "Has hecho una buena bajada de pared a los pies. ¿Y ahora qué?", "caption": "¿Y AHORA?"},
-      {"play": "subir_juntos", "text": "Si el rival levanta la bola, es tu momento: subid juntos a la red.", "caption": "SUBID JUNTOS", "caption_color": "green"},
-      {"play": "subir_separados", "text": "Pero si te quedas mirando tu golpe, llegarás tarde. Y llegar tarde es dejar el hueco.", "caption": "NO TE QUEDES MIRANDO", "caption_color": "red"},
-      {"play": "neutral_red", "text": "Golpe y pasos adelante, todo en el mismo movimiento.", "caption": "GOLPE + PASOS"}
-    ]
-  },
-  {
-    "slug": "error-subir-solo",
-    "title": "El error que regala más puntos",
-    "description": "Nunca subas solo a la red",
-    "hashtags": ["#errorespadel", "#parejapadel"],
-    "segments": [
-      {"play": "subir_separados", "text": "Uno arriba y otro abajo. Es la posición más peligrosa del pádel.", "caption": "UNO ARRIBA, OTRO ABAJO", "caption_color": "red"},
-      {"play": "subir_separados", "mirror": true, "text": "El rival tira entre los dos, en diagonal, y ninguno llega bien.", "caption": "LA DIAGONAL", "caption_color": "red"},
-      {"play": "subir_juntos", "text": "La regla es sencilla: o los dos arriba, o los dos abajo.", "caption": "LOS DOS O NINGUNO", "caption_color": "green"},
-      {"play": "neutral_red", "text": "Habladlo antes del partido y os ahorraréis muchas discusiones.", "caption": "PACTADLO ANTES"}
-    ]
-  },
-  {
-    "slug": "hablar-en-pista",
-    "title": "Las 3 palabras que debéis decir en pista",
-    "description": "Mía, tuya y cambio",
-    "hashtags": ["#parejapadel", "#comunicacion"],
-    "segments": [
-      {"play": "por_el_centro", "text": "La mitad de los puntos en pareja se pierden por no hablar.", "caption": "¡HABLAD!", "caption_color": "red"},
-      {"play": "por_el_centro", "mirror": true, "text": "Primera palabra: mía. Segunda: tuya. Dilas antes de que la bola llegue, no después.", "caption": "\"MÍA\" / \"TUYA\""},
-      {"play": "cambio_de_lado", "text": "Tercera: cambio. Cuando os superan con un globo y cruzáis, avísalo.", "caption": "\"CAMBIO\""},
-      {"play": "neutral_red", "text": "Tres palabras, cero choques.", "caption": "3 PALABRAS, 0 CHOQUES", "caption_color": "green"}
-    ]
-  },
-  {
-    "slug": "recuperar-la-red",
-    "title": "Te quitan la red: así la recuperas",
-    "description": "Plan para volver a la red",
-    "hashtags": ["#globo", "#red"],
-    "segments": [
-      {"play": "globo_rival_bajar", "text": "Te han tirado un globo bueno y habéis tenido que bajar. Tranquilo, no pasa nada.", "caption": "TOCA BAJAR"},
-      {"play": "neutral_fondo", "text": "Ahora defiende con calma: bolas tranquilas, al centro o por bajo.", "caption": "DEFIENDE CON CALMA"},
-      {"play": "globo_defensivo", "text": "Cuando tengas una bola cómoda, tira un globo profundo.", "caption": "BUSCA TU GLOBO"},
-      {"play": "globo_y_subir", "text": "Y si pasa al rival, volvéis a la red juntos. La red se pierde y se recupera.", "caption": "RED RECUPERADA", "caption_color": "green"}
-    ]
-  },
-  {
-    "slug": "bajada-paralela-cruzada",
-    "title": "Bajada de pared: ¿paralela o cruzada?",
-    "description": "Elige la dirección de tu bajada",
-    "hashtags": ["#bajadadepared", "#tacticas"],
-    "segments": [
-      {"play": "bajada_pared", "text": "Ya sabes hacer la bajada de pared. Ahora, ¿hacia dónde la mandas?", "caption": "¿HACIA DÓNDE?"},
-      {"play": "bajada_pared", "text": "Cruzada tienes más pista y más margen de error. Es la opción segura.", "caption": "CRUZADA: SEGURA", "caption_color": "green"},
-      {"play": "bajada_pared_pies", "text": "Al centro, a los pies, generas la duda entre los dos rivales.", "caption": "CENTRO: DUDA"},
-      {"play": "bajada_pared", "mirror": true, "text": "La paralela, solo si el rival de tu lado deja el pasillo abierto. Es la más difícil.", "caption": "PARALELA: SOLO SI HAY HUECO", "caption_color": "red"}
-    ]
-  },
-  {
-    "slug": "defender-en-el-fondo",
-    "title": "Cómo defender en el fondo",
-    "description": "Defender bien es esperar tu momento",
-    "hashtags": ["#defensa", "#pared"],
-    "segments": [
-      {"play": "neutral_fondo", "text": "En el fondo no se gana el punto. Se prepara.", "caption": "EL FONDO PREPARA"},
-      {"play": "neutral_fondo", "text": "Ponte a un metro o metro y medio del cristal, para que te dé tiempo a jugar la pared.", "caption": "1-1,5 M DEL CRISTAL"},
-      {"play": "bajada_pared", "text": "Si te dan una bola alta en la pared, ataca con la bajada.", "caption": "BOLA ALTA → ATACA", "caption_color": "green"},
-      {"play": "globo_y_subir", "text": "Y si no, globo y a la red. Defender es esperar tu momento.", "caption": "ESPERA TU MOMENTO"}
-    ]
-  },
-  {
-    "slug": "resumen-subir-bajar",
-    "title": "Resumen: subir y bajar de la red",
-    "description": "Todo lo que necesitas sobre subir y bajar",
-    "hashtags": ["#red", "#resumen"],
-    "segments": [
-      {"play": "neutral_red", "text": "Resumen rápido para subir y bajar de la red. Guárdalo.", "caption": "GUÁRDALO"},
-      {"play": "globo_y_subir", "text": "Uno: se sube con un globo que pase al rival.", "caption": "1. GLOBO QUE PASE"},
-      {"play": "subir_juntos", "text": "Dos: se sube y se baja juntos, siempre.", "caption": "2. SIEMPRE JUNTOS"},
-      {"play": "globo_rival_bajar", "text": "Tres: si os pasan con un globo, bajáis juntos y defendéis.", "caption": "3. OS PASAN: BAJÁIS"},
-      {"play": "cambio_de_lado", "text": "Cuatro: si el globo va por encima de uno, cruza el compañero. Y gritad cambio.", "caption": "4. CRUZA Y GRITA"}
-    ]
-  },
-  {
-    "slug": "resumen-globo-y-pared",
-    "title": "Resumen: globo y bajada de pared",
-    "description": "Las claves del globo y la bajada de pared",
-    "hashtags": ["#globo", "#bajadadepared", "#resumen"],
-    "segments": [
-      {"play": "neutral_fondo", "text": "Las claves del globo y la bajada de pared en treinta segundos.", "caption": "30 SEGUNDOS"},
-      {"play": "globo_y_subir", "text": "Globo: alto, profundo y, en la duda, cruzado.", "caption": "GLOBO: ALTO Y PROFUNDO"},
-      {"play": "globo_corto", "text": "Si se queda corto, no subas. Quédate a defender.", "caption": "CORTO: NO SUBAS", "caption_color": "red"},
-      {"play": "bajada_pared_pies", "text": "Bajada de pared: solo con bola alta, y a los pies o cruzada.", "caption": "BAJADA: BOLA ALTA"},
-      {"play": "bajada_pared_globo", "text": "Si sale baja, globo. Paciencia y el punto llega.", "caption": "BAJA: GLOBO"}
-    ]
-  }
+ {
+  "series": "Empieza en pádel",
+  "slug": "tip1-juega-al-centro",
+  "title": "Tip 1 para empezar: juega al centro",
+  "hook": "El tiro *más seguro* del pádel",
+  "description": "Por qué el centro es tu mejor tiro",
+  "hashtags": [
+   "#padelprincipiantes",
+   "#tipspadel"
+  ],
+  "segments": [
+   {
+    "play": "neutral_red",
+    "text": "¡Empezamos serie! Diez tips para principiantes, súper prácticos para tu partido de esta semana."
+   },
+   {
+    "play": "por_el_centro",
+    "text": "Tip número uno: si no sabes dónde tirar, ¡al centro! Entre los dos rivales.",
+    "headline": "Al *centro*"
+   },
+   {
+    "play": "por_el_centro",
+    "text": "Aparece la duda: ¿mía o tuya? Y de la duda sale el error del rival.",
+    "headline": "Provoca la *duda*",
+    "mirror": true
+   },
+   {
+    "play": "por_el_centro",
+    "text": "Además, lejos de las paredes laterales, es casi imposible que la mandes fuera. ¡Pruébalo el próximo día!",
+    "headline": "Menos *riesgo*"
+   }
+  ],
+  "part": "Tip 1/10"
+ },
+ {
+  "series": "Nivel intermedio",
+  "slug": "intermedio1-resto-con-globo",
+  "title": "Tip 1 de nivel intermedio: el resto con globo",
+  "hook": "El resto que *descoloca* al rival",
+  "description": "Resta con globo y gana la red",
+  "hashtags": [
+   "#padelintermedio",
+   "#resto"
+  ],
+  "segments": [
+   {
+    "play": "neutral_red",
+    "text": "¡Nueva serie! Diez tips de nivel intermedio. Prácticos, para aplicar ya."
+   },
+   {
+    "play": "resto_globo",
+    "text": "Tip uno: al resto, el rival que saca quiere subir a la red. No le pegues fuerte.",
+    "headline": "No le pegues *fuerte*"
+   },
+   {
+    "play": "resto_globo",
+    "text": "Juega un globo por encima del que está en la red. Les rompes el plan.",
+    "headline": "Resto con *globo*",
+    "mirror": true
+   },
+   {
+    "play": "resto_globo",
+    "text": "Si el globo es bueno, avanzáis vosotros. El punto acaba de cambiar de dueño.",
+    "headline": "Cambia de *dueño*"
+   }
+  ],
+  "part": "Tip 1/10"
+ },
+ {
+  "series": "Empieza en pádel",
+  "slug": "tip2-deja-pasar-la-bola",
+  "title": "Tip 2 para empezar: deja que la bola pase a la pared",
+  "hook": "Deja de *pelearte* con la pared",
+  "description": "La pared es tu aliada, no tu enemiga",
+  "hashtags": [
+   "#padelprincipiantes",
+   "#pared"
+  ],
+  "segments": [
+   {
+    "play": "neutral_fondo",
+    "text": "¿Te pones nervioso cuando la bola va hacia el cristal? Tip dos, y te va a cambiar el juego."
+   },
+   {
+    "play": "bajada_pared_globo",
+    "text": "Déjala pasar. La pared te devuelve la bola más lenta y te da tiempo.",
+    "headline": "Déjala *pasar*"
+   },
+   {
+    "play": "bajada_pared_globo",
+    "text": "Colócate a un metro y medio del cristal, espera a que salga y devuelve con calma.",
+    "headline": "A 1,5 m del *cristal*",
+    "mirror": true
+   },
+   {
+    "play": "globo_y_subir",
+    "text": "Y si te sale un buen globo, ¡aprovecha y sube a la red con tu pareja!",
+    "headline": "Y luego, *globo*"
+   }
+  ],
+  "part": "Tip 2/10"
+ },
+ {
+  "series": "Juega como un pro",
+  "slug": "pro-defender-como-tapia",
+  "title": "Juega como un pro: defender con globos",
+  "hook": "Defiende como *Agustín Tapia*",
+  "description": "La defensa con globo de los profesionales",
+  "hashtags": [
+   "#juegacomounpro",
+   "#agustintapia",
+   "#globo"
+  ],
+  "segments": [
+   {
+    "play": "neutral_fondo",
+    "text": "¿Has visto defender a Agustín Tapia? Saca bolas imposibles. Pero el secreto es muy simple."
+   },
+   {
+    "play": "globo_defensivo",
+    "text": "Cuando le atacan, no se precipita: globo alto para volver a empezar el punto.",
+    "headline": "Globo *alto*"
+   },
+   {
+    "play": "globo_defensivo",
+    "text": "Ese globo obliga al rival a retroceder, y él aprovecha para colocarse.",
+    "headline": "Gana *tiempo*",
+    "mirror": true
+   },
+   {
+    "play": "globo_y_subir",
+    "text": "Tú no necesitas sus reflejos. Con el globo alto ya defiendes mucho mejor.",
+    "headline": "Tú también *puedes*"
+   }
+  ],
+  "part": "#1"
+ },
+ {
+  "series": "Nivel intermedio",
+  "slug": "intermedio2-bandeja",
+  "title": "Tip 2 de nivel intermedio: la bandeja",
+  "hook": "Deja de *rematar* todos los globos",
+  "description": "La bandeja te mantiene en la red",
+  "hashtags": [
+   "#padelintermedio",
+   "#bandeja"
+  ],
+  "segments": [
+   {
+    "play": "bandeja",
+    "text": "Tip dos. Te tiran un globo y lo rematas con todo... y la bola vuelve. ¿Te suena?"
+   },
+   {
+    "play": "bandeja",
+    "text": "Si el globo no es fácil, juega una bandeja: controlada y profunda, a la esquina.",
+    "headline": "*Bandeja* a la esquina"
+   },
+   {
+    "play": "bandeja",
+    "text": "No buscas ganar el punto, buscas seguir en la red. Y en el pádel, quien tiene la red, manda.",
+    "headline": "Sigue en la *red*",
+    "mirror": true
+   },
+   {
+    "play": "neutral_red",
+    "text": "Remata solo los globos cortos. El resto, bandeja.",
+    "headline": "Remate solo si es *corto*"
+   }
+  ],
+  "part": "Tip 2/10"
+ },
+ {
+  "series": "Empieza en pádel",
+  "slug": "tip3-el-saque",
+  "title": "Tip 3 para empezar: el saque",
+  "hook": "El saque que *nunca* falla",
+  "description": "Saque seguro y a la red",
+  "hashtags": [
+   "#padelprincipiantes",
+   "#saque"
+  ],
+  "segments": [
+   {
+    "play": "saque",
+    "text": "Tip tres: el saque. No busques un saque potente, busca uno que entre siempre.",
+    "headline": "Saque *seguro*"
+   },
+   {
+    "play": "saque",
+    "text": "Cruzado, con efecto, y a la pared del rival. Así le cuesta atacarte.",
+    "headline": "*Cruzado*",
+    "mirror": true
+   },
+   {
+    "play": "saque",
+    "text": "Y en cuanto saques, sube a la red. Tu compañero ya te está esperando allí.",
+    "headline": "Saca y *sube*"
+   },
+   {
+    "play": "neutral_red",
+    "text": "Saque seguro y los dos en la red: empiezas el punto mandando tú.",
+    "headline": "Tú *mandas*"
+   }
+  ],
+  "part": "Tip 3/10"
+ },
+ {
+  "series": "Nivel intermedio",
+  "slug": "intermedio3-bajada-a-los-pies",
+  "title": "Tip 3 de nivel intermedio: bajada de pared a los pies",
+  "hook": "La bajada de pared que *sí* funciona",
+  "description": "Dirección antes que potencia",
+  "hashtags": [
+   "#padelintermedio",
+   "#bajadadepared"
+  ],
+  "segments": [
+   {
+    "play": "bajada_pared",
+    "text": "Tip tres. Haces una bajada de pared potentísima y el rival te la volea sin despeinarse."
+   },
+   {
+    "play": "bajada_pared_pies",
+    "text": "La dirección importa más que la fuerza. Busca los pies del rival de la red.",
+    "headline": "A los *pies*"
+   },
+   {
+    "play": "bajada_pared_pies",
+    "text": "Una bola baja le obliga a levantarla, y esa bola levantada es tuya.",
+    "headline": "Le obligas a *subirla*",
+    "mirror": true
+   },
+   {
+    "play": "subir_juntos",
+    "text": "Y cuando la levante, aprovecha para subir a la red con tu pareja.",
+    "headline": "Y *subís*"
+   }
+  ],
+  "part": "Tip 3/10"
+ },
+ {
+  "series": "Juega como un pro",
+  "slug": "pro-bandeja-como-coello",
+  "title": "Juega como un pro: la bandeja",
+  "hook": "Lo que *Arturo Coello* no hace con cada globo",
+  "description": "Hasta los que más rematan juegan bandeja",
+  "hashtags": [
+   "#juegacomounpro",
+   "#arturocoello",
+   "#bandeja"
+  ],
+  "segments": [
+   {
+    "play": "bandeja",
+    "text": "Arturo Coello remata fortísimo. Y aun así, no remata todos los globos."
+   },
+   {
+    "play": "bandeja",
+    "text": "Muchas veces elige una bandeja controlada, para no perder la red.",
+    "headline": "*Bandeja*"
+   },
+   {
+    "play": "bandeja",
+    "text": "Si hasta los profesionales se controlan, imagínate lo útil que es para ti.",
+    "headline": "Control > *fuerza*",
+    "mirror": true
+   },
+   {
+    "play": "volea_profunda",
+    "text": "Bandeja profunda, volea profunda, y el punto llega solo.",
+    "headline": "Profundidad"
+   }
+  ],
+  "part": "#2"
+ },
+ {
+  "series": "Empieza en pádel",
+  "slug": "tip4-subid-juntos",
+  "title": "Tip 4 para empezar: subid y bajad juntos",
+  "hook": "El error que *más puntos* regala",
+  "description": "Nunca uno arriba y otro abajo",
+  "hashtags": [
+   "#padelprincipiantes",
+   "#parejapadel"
+  ],
+  "segments": [
+   {
+    "play": "subir_separados",
+    "text": "Tip cuatro, y es el error más típico de los partidos de nivel inicial: uno arriba y otro abajo."
+   },
+   {
+    "play": "subir_separados",
+    "text": "Se abre un hueco en diagonal y el rival solo tiene que meter la bola ahí.",
+    "headline": "El *hueco*",
+    "mirror": true
+   },
+   {
+    "play": "subir_juntos",
+    "text": "Imagina una cuerda que os une. Si uno sube, sube el otro. Si uno baja, baja el otro.",
+    "headline": "Como con una *cuerda*"
+   },
+   {
+    "play": "neutral_red",
+    "text": "Los dos o ninguno. Apúntatelo para tu próximo partido.",
+    "headline": "Los dos o *ninguno*"
+   }
+  ],
+  "part": "Tip 4/10"
+ },
+ {
+  "series": "Nivel intermedio",
+  "slug": "intermedio4-bajada-o-globo",
+  "title": "Tip 4 de nivel intermedio: bajada o globo",
+  "hook": "¿Atacar o *defender*? Así se decide",
+  "description": "No todas las bolas de pared se atacan",
+  "hashtags": [
+   "#padelintermedio",
+   "#bajadadepared",
+   "#globo"
+  ],
+  "segments": [
+   {
+    "play": "bajada_pared_globo",
+    "text": "Tip cuatro. No todas las bolas que salen de la pared se pueden atacar."
+   },
+   {
+    "play": "bajada_pared",
+    "text": "Si sale alta, por encima del hombro: bajada de pared.",
+    "headline": "Alta: *ataca*"
+   },
+   {
+    "play": "bajada_pared_globo",
+    "text": "Si sale baja o pegada al cristal, no la fuerces. Globo y a otra cosa.",
+    "headline": "Baja: *globo*",
+    "mirror": true
+   },
+   {
+    "play": "globo_y_subir",
+    "text": "Elegir bien este golpe te ahorra muchísimos errores no forzados.",
+    "headline": "Elige *bien*"
+   }
+  ],
+  "part": "Tip 4/10"
+ },
+ {
+  "series": "Empieza en pádel",
+  "slug": "tip5-tu-zona",
+  "title": "Tip 5 para empezar: cada uno su zona",
+  "hook": "¿Le *quitas* bolas a tu pareja?",
+  "description": "Respeta tu zona y la de tu compañero",
+  "hashtags": [
+   "#padelprincipiantes",
+   "#parejapadel"
+  ],
+  "segments": [
+   {
+    "play": "zonas_pareja",
+    "text": "Tip cinco. ¿Te lanzas a por todas las bolas, aunque vayan al lado de tu compañero?"
+   },
+   {
+    "play": "zonas_pareja",
+    "text": "Cada uno tiene su zona. La bola que va a tu lado es tuya, la del otro lado es suya.",
+    "headline": "*Tu* zona"
+   },
+   {
+    "play": "zonas_pareja",
+    "text": "Si le quitas la bola, dejas tu lado vacío y desordenas a la pareja.",
+    "headline": "No dejes tu lado *vacío*",
+    "mirror": true
+   },
+   {
+    "play": "por_el_centro",
+    "text": "¿Y las del centro? Normalmente, para quien tenga el drive en el centro. Habladlo antes del partido.",
+    "headline": "El centro, *pactadlo*"
+   }
+  ],
+  "part": "Tip 5/10"
+ },
+ {
+  "series": "Juega como un pro",
+  "slug": "pro-paciencia-como-chingotto",
+  "title": "Juega como un pro: la paciencia",
+  "hook": "La *paciencia* de Fede Chingotto",
+  "description": "Defender con paciencia como los pros",
+  "hashtags": [
+   "#juegacomounpro",
+   "#chingotto",
+   "#defensa"
+  ],
+  "segments": [
+   {
+    "play": "neutral_fondo",
+    "text": "Fede Chingotto no es de los más altos del circuito, y gana muchísimos puntos desde el fondo."
+   },
+   {
+    "play": "bajada_pared_globo",
+    "text": "¿Cómo? Paciencia. Deja pasar la bola, usa la pared y devuelve una más.",
+    "headline": "Una *más*"
+   },
+   {
+    "play": "globo_defensivo",
+    "text": "Espera el error del rival o una bola cómoda para atacar.",
+    "headline": "Espera tu *bola*",
+    "mirror": true
+   },
+   {
+    "play": "bajada_pared",
+    "text": "Y cuando llega la bola alta, entonces sí: ¡a atacar!",
+    "headline": "Entonces, *ataca*"
+   }
+  ],
+  "part": "#3"
+ },
+ {
+  "series": "Nivel intermedio",
+  "slug": "intermedio5-la-chiquita",
+  "title": "Tip 5 de nivel intermedio: la chiquita",
+  "hook": "El golpe *lento* que te da la red",
+  "description": "La chiquita: bola lenta a los pies",
+  "hashtags": [
+   "#padelintermedio",
+   "#chiquita"
+  ],
+  "segments": [
+   {
+    "play": "neutral_fondo",
+    "text": "Tip cinco. Los rivales están en la red y no hay manera de sacarlos. Toca la chiquita."
+   },
+   {
+    "play": "chiquita",
+    "text": "Una bola lenta y baja, que caiga a los pies del rival de la red.",
+    "headline": "*Chiquita*"
+   },
+   {
+    "play": "chiquita",
+    "text": "Tiene que golpear hacia arriba, sin fuerza. Y vosotros avanzáis.",
+    "headline": "Y *avanzáis*",
+    "mirror": true
+   },
+   {
+    "play": "subir_juntos",
+    "text": "Lenta no significa fácil para el rival. Muchas veces es lo contrario.",
+    "headline": "Lenta pero *letal*"
+   }
+  ],
+  "part": "Tip 5/10"
+ },
+ {
+  "series": "Empieza en pádel",
+  "slug": "tip6-el-globo",
+  "title": "Tip 6 para empezar: el globo",
+  "hook": "Tu *mejor amigo* en la pista",
+  "description": "El globo te saca de cualquier apuro",
+  "hashtags": [
+   "#padelprincipiantes",
+   "#globo"
+  ],
+  "segments": [
+   {
+    "play": "neutral_fondo",
+    "text": "Tip seis. Si los rivales están en la red y tú en el fondo, ¿qué haces?"
+   },
+   {
+    "play": "globo_y_subir",
+    "text": "¡Globo! Por encima de ellos, alto y profundo. Les obliga a darse la vuelta.",
+    "headline": "*Globo*"
+   },
+   {
+    "play": "globo_y_subir",
+    "text": "Y mientras corren hacia atrás, vosotros subís juntos a la red.",
+    "headline": "Y *subís*",
+    "mirror": true
+   },
+   {
+    "play": "globo_defensivo",
+    "text": "Cuando estés en apuros, un globo alto te da tiempo para colocarte. Es tu salvavidas.",
+    "headline": "Tu *salvavidas*"
+   }
+  ],
+  "part": "Tip 6/10"
+ },
+ {
+  "series": "Nivel intermedio",
+  "slug": "intermedio6-cambio-de-lado",
+  "title": "Tip 6 de nivel intermedio: el cambio de lado",
+  "hook": "Te pasan con un globo: *¿quién va?*",
+  "description": "El compañero cruza, tú cambias de lado",
+  "hashtags": [
+   "#padelintermedio",
+   "#parejapadel"
+  ],
+  "segments": [
+   {
+    "play": "neutral_red",
+    "text": "Tip seis. Te pasan con un globo por encima y estás de espaldas a la bola."
+   },
+   {
+    "play": "cambio_de_lado",
+    "text": "Va tu compañero, que la ve de frente. Cruza en diagonal a por ella.",
+    "headline": "Cruza el *compañero*"
+   },
+   {
+    "play": "cambio_de_lado",
+    "text": "Y tú cambias de lado para cubrir su hueco. ¡Gritad cambio!",
+    "headline": "*¡Cambio!*",
+    "mirror": true
+   },
+   {
+    "play": "globo_rival_bajar",
+    "text": "Así nunca dejáis media pista vacía.",
+    "headline": "Sin *huecos*"
+   }
+  ],
+  "part": "Tip 6/10"
+ },
+ {
+  "series": "Juega como un pro",
+  "slug": "pro-ataque-como-lebron",
+  "title": "Juega como un pro: atacar la bola alta",
+  "hook": "La mentalidad de *Juan Lebrón*",
+  "description": "Cada bola alta es una oportunidad",
+  "hashtags": [
+   "#juegacomounpro",
+   "#juanlebron",
+   "#bajadadepared"
+  ],
+  "segments": [
+   {
+    "play": "neutral_fondo",
+    "text": "Juan Lebrón es famoso por su agresividad. Cada bola alta es una oportunidad para atacar."
+   },
+   {
+    "play": "bajada_pared",
+    "text": "Desde el fondo, esa bola alta que sale de la pared se ataca: bajada de pared.",
+    "headline": "Bola alta: *ataca*"
+   },
+   {
+    "play": "bajada_pared_pies",
+    "text": "Pero fíjate: ataca con dirección. A los pies o al centro.",
+    "headline": "Con *dirección*",
+    "mirror": true
+   },
+   {
+    "play": "subir_juntos",
+    "text": "Ataque con cabeza y, después, a la red con tu compañero.",
+    "headline": "Y a la *red*"
+   }
+  ],
+  "part": "#4"
+ },
+ {
+  "series": "Empieza en pádel",
+  "slug": "tip7-volea-profunda",
+  "title": "Tip 7 para empezar: la volea profunda",
+  "hook": "Cómo *no perder* la red",
+  "description": "Volea al fondo y quédate arriba",
+  "hashtags": [
+   "#padelprincipiantes",
+   "#volea"
+  ],
+  "segments": [
+   {
+    "play": "neutral_red",
+    "text": "Tip siete. Ya estás en la red, ¡bien! Ahora no la regales."
+   },
+   {
+    "play": "volea_profunda",
+    "text": "La volea, al fondo de la pista rival. Así no pueden dar ni un paso adelante.",
+    "headline": "Volea *profunda*"
+   },
+   {
+    "play": "volea_profunda",
+    "text": "No busques ganar el punto con cada volea. Busca que la siguiente bola sea más fácil.",
+    "headline": "*Construye* el punto",
+    "mirror": true
+   },
+   {
+    "play": "por_el_centro",
+    "text": "Y si dudas, profunda y al centro. Combinación ganadora.",
+    "headline": "Profunda y al *centro*"
+   }
+  ],
+  "part": "Tip 7/10"
+ },
+ {
+  "series": "Nivel intermedio",
+  "slug": "intermedio7-globo-perfecto",
+  "title": "Tip 7 de nivel intermedio: el globo perfecto",
+  "hook": "Por qué tus globos *no funcionan*",
+  "description": "Profundo y, en la duda, cruzado",
+  "hashtags": [
+   "#padelintermedio",
+   "#globo"
+  ],
+  "segments": [
+   {
+    "play": "globo_corto",
+    "text": "Tip siete. Un globo corto es un regalo: el rival remata sin moverse."
+   },
+   {
+    "play": "globo_y_subir",
+    "text": "Que bote cerca del fondo, a uno o dos metros del cristal.",
+    "headline": "*Profundo*"
+   },
+   {
+    "play": "globo_y_subir",
+    "text": "Si dudas, cruzado: recorre más pista y tienes más margen.",
+    "headline": "En la duda, *cruzado*",
+    "mirror": true
+   },
+   {
+    "play": "neutral_red",
+    "text": "Y si pasa al rival, ya sabes: subid juntos.",
+    "headline": "Y *subid*"
+   }
+  ],
+  "part": "Tip 7/10"
+ },
+ {
+  "series": "Empieza en pádel",
+  "slug": "tip8-habla-con-tu-pareja",
+  "title": "Tip 8 para empezar: habla con tu pareja",
+  "hook": "Las *3 palabras* que ganan puntos",
+  "description": "Mía, tuya y cambio",
+  "hashtags": [
+   "#padelprincipiantes",
+   "#comunicacion"
+  ],
+  "segments": [
+   {
+    "play": "por_el_centro",
+    "text": "Tip ocho. ¿Cuántas veces os habéis quedado mirando una bola que pasa entre los dos?"
+   },
+   {
+    "play": "por_el_centro",
+    "text": "Primera palabra: ¡mía! Segunda: ¡tuya! Dilas antes de que llegue la bola.",
+    "headline": "*Mía* / *tuya*",
+    "mirror": true
+   },
+   {
+    "play": "cambio_de_lado",
+    "text": "Tercera: ¡cambio! Cuando os pasan con un globo y cruzáis de lado.",
+    "headline": "*¡Cambio!*"
+   },
+   {
+    "play": "neutral_red",
+    "text": "Tres palabras y cero choques. Pruébalo en tu próximo partido.",
+    "headline": "Cero *choques*"
+   }
+  ],
+  "part": "Tip 8/10"
+ },
+ {
+  "series": "Juega como un pro",
+  "slug": "pro-subir-como-galan",
+  "title": "Juega como un pro: subir juntos a la red",
+  "hook": "Míralos subir: *siempre a la vez*",
+  "description": "Las parejas profesionales se mueven juntas",
+  "hashtags": [
+   "#juegacomounpro",
+   "#alegalan",
+   "#red"
+  ],
+  "segments": [
+   {
+    "play": "subir_juntos",
+    "text": "Fíjate en Ale Galán y su compañero en cualquier partido: suben y bajan a la vez."
+   },
+   {
+    "play": "subir_juntos",
+    "text": "Nunca uno arriba y otro abajo. Se mueven como si fueran un solo jugador.",
+    "headline": "*Un solo* jugador"
+   },
+   {
+    "play": "subir_separados",
+    "text": "Si en tu partido uno se queda atrás, el hueco en diagonal os va a costar puntos.",
+    "headline": "Si no, *hueco*",
+    "mirror": true
+   },
+   {
+    "play": "neutral_red",
+    "text": "Copia esto el próximo día. Es gratis y funciona.",
+    "headline": "*Cópialo*"
+   }
+  ],
+  "part": "#5"
+ },
+ {
+  "series": "Nivel intermedio",
+  "slug": "intermedio8-bajar-de-la-red",
+  "title": "Tip 8 de nivel intermedio: bajar de la red",
+  "hook": "Bajar de la red *también* se entrena",
+  "description": "Cuándo y cómo bajar",
+  "hashtags": [
+   "#padelintermedio",
+   "#red"
+  ],
+  "segments": [
+   {
+    "play": "neutral_red",
+    "text": "Tip ocho. Estás en la red y el rival te pasa con un buen globo."
+   },
+   {
+    "play": "globo_rival_bajar",
+    "text": "No te empeñes en quedarte. Bajad los dos juntos al fondo.",
+    "headline": "Bajad *juntos*"
+   },
+   {
+    "play": "globo_rival_bajar",
+    "text": "Deja botar, espera la pared y devuelve con calma.",
+    "headline": "Deja *botar*",
+    "mirror": true
+   },
+   {
+    "play": "globo_y_subir",
+    "text": "Con el siguiente buen globo, volvéis a subir. El pádel es subir y bajar.",
+    "headline": "Subir y *bajar*"
+   }
+  ],
+  "part": "Tip 8/10"
+ },
+ {
+  "series": "Empieza en pádel",
+  "slug": "tip9-paciencia",
+  "title": "Tip 9 para empezar: la paciencia",
+  "hook": "Deja de *pegarle fuerte* a todo",
+  "description": "La paciencia gana partidos",
+  "hashtags": [
+   "#padelprincipiantes",
+   "#errorespadel"
+  ],
+  "segments": [
+   {
+    "play": "globo_corto",
+    "text": "Tip nueve. Si le pegas fuerte a todo desde el fondo, la bola vuelve más rápida... o te rematan."
+   },
+   {
+    "play": "neutral_fondo",
+    "text": "Desde el fondo no se gana el punto, se prepara. Bolas tranquilas y seguras.",
+    "headline": "El fondo *prepara*"
+   },
+   {
+    "play": "globo_defensivo",
+    "text": "Espera a tener una bola cómoda y entonces juega un buen globo.",
+    "headline": "Espera tu *momento*",
+    "mirror": true
+   },
+   {
+    "play": "globo_y_subir",
+    "text": "Y con ese globo, a la red. Ahí es donde se ganan los puntos.",
+    "headline": "Y a la *red*"
+   }
+  ],
+  "part": "Tip 9/10"
+ },
+ {
+  "series": "Nivel intermedio",
+  "slug": "intermedio9-castiga-la-diagonal",
+  "title": "Tip 9 de nivel intermedio: castiga la diagonal",
+  "hook": "Los rivales se *separan*: castígalo",
+  "description": "Ataca el hueco diagonal",
+  "hashtags": [
+   "#padelintermedio",
+   "#tacticas"
+  ],
+  "segments": [
+   {
+    "play": "subir_separados",
+    "text": "Tip nueve. Fíjate en los rivales: muchas veces uno sube y el otro se queda atrás."
+   },
+   {
+    "play": "subir_separados",
+    "text": "Entre los dos queda un hueco en diagonal. Esa es tu bola.",
+    "headline": "El hueco *diagonal*",
+    "mirror": true
+   },
+   {
+    "play": "subir_separados",
+    "text": "Ni al de la red ni al del fondo: justo en medio, donde no llega ninguno.",
+    "headline": "Justo en *medio*"
+   },
+   {
+    "play": "subir_juntos",
+    "text": "Y vosotros, siempre juntos, para que no os lo hagan a vosotros.",
+    "headline": "Vosotros, *juntos*"
+   }
+  ],
+  "part": "Tip 9/10"
+ },
+ {
+  "series": "Juega como un pro",
+  "slug": "pro-comunicacion",
+  "title": "Juega como un pro: la comunicación",
+  "hook": "Lo que hacen *todos* los profesionales",
+  "description": "Hablar en cada punto",
+  "hashtags": [
+   "#juegacomounpro",
+   "#comunicacion"
+  ],
+  "segments": [
+   {
+    "play": "por_el_centro",
+    "text": "Pon cualquier partido del circuito profesional y fíjate en una cosa: hablan en cada punto."
+   },
+   {
+    "play": "por_el_centro",
+    "text": "Mía, tuya, cambio, sube, baja. Todo el rato.",
+    "headline": "Hablan *siempre*",
+    "mirror": true
+   },
+   {
+    "play": "cambio_de_lado",
+    "text": "Por eso casi nunca se chocan ni se quedan mirando una bola.",
+    "headline": "Cero *dudas*"
+   },
+   {
+    "play": "neutral_red",
+    "text": "Hablar no cuesta nada. Y en tu partido de esta semana, puede darte el set.",
+    "headline": "Gana el *set*"
+   }
+  ],
+  "part": "#6"
+ },
+ {
+  "series": "Empieza en pádel",
+  "slug": "tip10-resumen",
+  "title": "Tip 10 para empezar: el resumen final",
+  "hook": "*10 tips* en 30 segundos",
+  "description": "Resumen de los 10 tips para empezar",
+  "hashtags": [
+   "#padelprincipiantes",
+   "#resumen"
+  ],
+  "segments": [
+   {
+    "play": "neutral_red",
+    "text": "Último de la serie: los diez tips en treinta segundos. ¡Guárdalo!"
+   },
+   {
+    "play": "por_el_centro",
+    "text": "Al centro, deja pasar la bola a la pared y saque seguro.",
+    "headline": "Centro · pared · *saque*"
+   },
+   {
+    "play": "subir_juntos",
+    "text": "Subid y bajad juntos, respeta tu zona y usa el globo.",
+    "headline": "Juntos · zona · *globo*"
+   },
+   {
+    "play": "volea_profunda",
+    "text": "Volea profunda, habla con tu pareja y paciencia. ¡Ya estás listo para el nivel intermedio!",
+    "headline": "Volea · habla · *paciencia*"
+   }
+  ],
+  "part": "Tip 10/10"
+ },
+ {
+  "series": "Nivel intermedio",
+  "slug": "intermedio10-resumen",
+  "title": "Tip 10 de nivel intermedio: el resumen",
+  "hook": "*Nivel intermedio* en 30 segundos",
+  "description": "Resumen de los 10 tips de nivel intermedio",
+  "hashtags": [
+   "#padelintermedio",
+   "#resumen"
+  ],
+  "segments": [
+   {
+    "play": "neutral_red",
+    "text": "Resumen de la serie de nivel intermedio. ¡Guárdalo para tu próximo partido!"
+   },
+   {
+    "play": "resto_globo",
+    "text": "Resto con globo, bandeja para seguir en la red y bajada de pared a los pies.",
+    "headline": "Resto · bandeja · *pared*"
+   },
+   {
+    "play": "chiquita",
+    "text": "Chiquita para avanzar, cambio de lado y globos profundos.",
+    "headline": "Chiquita · cambio · *globo*"
+   },
+   {
+    "play": "subir_separados",
+    "text": "Bajad juntos y castigad la diagonal del rival. ¡A por el siguiente nivel!",
+    "headline": "Juntos · *diagonal*"
+   }
+  ],
+  "part": "Tip 10/10"
+ }
 ]

@@ -2,9 +2,14 @@
 
 Cada día, sin que hagas nada, el sistema:
 
-1. **Elige el guion de hoy.** Hay 21 episodios ya escritos. Cuando se acaban, una IA gratuita (GitHub Models) escribe uno nuevo.
-2. **Genera la voz en off** con `edge-tts` (voz neuronal de Microsoft, gratis y sin clave). Si falla, usa `espeak-ng`, que funciona sin conexión pero suena más robótica.
-3. **Dibuja el vídeo animado**: pista vista desde arriba, jugadores, bola con altura y bote, flechas, zonas, subtítulos y rótulos. Formato vertical 1080×1920, de 25 a 45 s.
+1. **Elige el guion de hoy.** Hay 26 episodios escritos en tres series que se van alternando:
+   - **Empieza en pádel**: 10 tips para principiantes.
+   - **Nivel intermedio**: 10 tips.
+   - **Juega como un pro**: lo que hacen Tapia, Coello, Galán, Lebrón o Chingotto, aplicado a tu partido.
+
+   Cuando se acaban, una IA gratuita (GitHub Models) sigue con *Nivel avanzado*, *Errores que te cuestan puntos* y más *Juega como un pro*.
+2. **Genera la voz en off** con `edge-tts`, una voz neuronal de Microsoft, gratis y sin clave, con un tono animado. Si falla, usa `espeak-ng`, que funciona sin conexión pero suena más robótica.
+3. **Dibuja el vídeo animado** en estilo pizarra holográfica: pista en perspectiva, jugadores como discos luminosos (verde los tuyos, rojo los rivales), bola a velocidad real con su trayectoria, zonas rayadas y flechas. Lleva poco texto: un gancho arriba con la palabra clave en verde. Debajo suena una base musical generada por el propio programa, sin derechos de autor. Formato vertical 1080×1920, de 25 a 35 s.
 4. **Lo publica para descargar** en *Releases* de GitHub, con el texto y los hashtags para TikTok.
 5. **Lo sube a TikTok** si configuras la API oficial (opcional, ver más abajo).
 
@@ -54,21 +59,23 @@ Si no hay secretos, este paso se salta sin error y el vídeo sigue en Releases.
 
 ## Personalizar
 
-- **Voz**: `config.json` → `voice`. Por ejemplo `es-ES-AlvaroNeural` (hombre, España), `es-ES-ElviraNeural` (mujer, España) o `es-MX-JorgeNeural` (México). La velocidad se cambia en `rate`.
-- **Música de fondo**: pon archivos `.mp3` libres de derechos en `assets/music/` (por ejemplo, de la Biblioteca de audio de YouTube) y se mezclarán bajitos. Si la carpeta está vacía, el vídeo va sin música. Desde la app de TikTok también puedes añadir un sonido.
-- **Guiones**: están en `episodes/bank.json`. Cada frase lleva una animación (`play`) de `src/plays.py`.
+- **Voz**: `config.json` → `voice`. Por ejemplo `es-ES-AlvaroNeural` (hombre, España), `es-ES-ElviraNeural` (mujer, España) o `es-MX-JorgeNeural` (México). La velocidad se cambia en `rate` y el tono en `pitch`.
+- **Música de fondo**: por defecto se genera una base rítmica automática. Si prefieres otras canciones, pon archivos `.mp3` libres de derechos en `assets/music/` (por ejemplo, de la Biblioteca de audio de YouTube) y se usarán en su lugar. Con `"auto_music": false` el vídeo va sin música.
+- **Guiones**: se editan en `episodes/build_bank.py`. Luego ejecuta `python episodes/build_bank.py` para regenerar `bank.json`. Cada frase lleva una animación (`play`) de `src/plays.py`, y lo que pongas entre `*asteriscos*` en `hook` o `headline` sale en verde.
 - **Probar en local**: `pip install -r requirements.txt`, instala `ffmpeg`, y ejecuta `python -m src.make_episode --episode 3`.
 
 ## Estructura
 
 ```
 config.json                 ajustes (usuario, fecha de inicio, voz, TikTok)
-episodes/bank.json          21 guiones escritos a mano
+episodes/build_bank.py      guiones escritos a mano (genera bank.json)
+episodes/bank.json          26 episodios en 3 series
 episodes/generated.json     guiones nuevos de la IA (se crea solo)
 episodes/published.log      registro diario (mantiene vivo el repositorio)
 src/plays.py                biblioteca de jugadas animadas
 src/render.py               dibujo de fotogramas y codificación con ffmpeg
 src/tts.py                  voz en off (edge-tts, con espeak-ng de respaldo)
+src/music.py                base musical automática sin derechos
 src/make_episode.py         une voz, animación y texto
 src/generate_episode.py     guiones nuevos con GitHub Models (gratis)
 src/daily.py                el paso diario

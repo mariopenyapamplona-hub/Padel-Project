@@ -23,16 +23,16 @@ def duration(path):
     return float(out.stdout.strip())
 
 
-async def _edge(text, out, voice, rate):
+async def _edge(text, out, voice, rate, pitch):
     import edge_tts
-    kw = {"rate": rate}
+    kw = {"rate": rate, "pitch": pitch}
     proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
     if proxy:
         kw["proxy"] = proxy
     await edge_tts.Communicate(text, voice, **kw).save(str(out))
 
 
-def synth(text, wav_out, voice="es-ES-AlvaroNeural", rate="+8%", engine="auto"):
+def synth(text, wav_out, voice="es-ES-AlvaroNeural", rate="+15%", engine="auto", pitch="+4Hz"):
     """Genera wav_out (44.1 kHz mono). Devuelve el motor usado."""
     wav_out = Path(wav_out)
     tmp = wav_out.with_suffix(".mp3")
@@ -40,7 +40,7 @@ def synth(text, wav_out, voice="es-ES-AlvaroNeural", rate="+8%", engine="auto"):
     if engine == "edge" or (engine == "auto" and not _EDGE_DOWN):
         for attempt in range(3):
             try:
-                asyncio.run(_edge(text, tmp, voice, rate))
+                asyncio.run(_edge(text, tmp, voice, rate, pitch))
                 if tmp.exists() and tmp.stat().st_size > 1000:
                     _ffmpeg_to_wav(tmp, wav_out)
                     tmp.unlink()
@@ -54,7 +54,7 @@ def synth(text, wav_out, voice="es-ES-AlvaroNeural", rate="+8%", engine="auto"):
     if not shutil.which("espeak-ng"):
         raise RuntimeError("Ni edge-tts ni espeak-ng están disponibles")
     raw = wav_out.with_suffix(".raw.wav")
-    subprocess.run(["espeak-ng", "-v", "es", "-s", "160", "-p", "45", "-w", str(raw), text], check=True)
+    subprocess.run(["espeak-ng", "-v", "es", "-s", "175", "-p", "55", "-w", str(raw), text], check=True)
     _ffmpeg_to_wav(raw, wav_out)
     raw.unlink()
     return "espeak-ng"
