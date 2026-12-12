@@ -1,11 +1,12 @@
 {
-  "series_name": "Táctica de pádel",
-  "handle": "@tu_usuario",
+  "series_name": "EasyPadel",
+  "handle": "@easypadel",
   "start_date": "2026-12-11",
   "voice": "es-ES-AlvaroNeural",
   "rate": "+15%",
   "music_volume": 0.14,
   "base_hashtags": [
+    "#easypadel",
     "#padel",
     "#padeltips",
     "#tacticapadel",
