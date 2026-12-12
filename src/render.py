@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FONT_BOLD = ROOT / "assets" / "fonts" / "DejaVuSans-Bold.ttf"
 FONT_REG = ROOT / "assets" / "fonts" / "DejaVuSans.ttf"
 
-W, H, FPS = 1080, 1920, 30
+W, H, FPS = 1080, 1920, 60
 
 # cámara: detrás de nuestro fondo, alta y lejos (perspectiva suave)
 F, CAM_Y, CAM_H, H0 = 5400.0, 80.0, 46.7, -2523.0
@@ -109,8 +109,26 @@ def court_background(handle):
     return img
 
 
+
 # ---------------------------------------------------------------- interpolación
+def _ease(u, ease_in, ease_out):
+    if ease_in and ease_out:
+        return smooth(u)
+    if ease_in:
+        return u * u
+    if ease_out:
+        return 1 - (1 - u) * (1 - u)
+    return u
+
+
+def _catmull(p0, p1, p2, p3, u):
+    u2, u3 = u * u, u * u * u
+    return tuple(0.5 * (2 * b + (-a + c) * u + (2 * a - 5 * b + 4 * c - d) * u2 + (-a + 3 * b - 3 * c + d) * u3)
+                 for a, b, c, d in zip(p0, p1, p2, p3))
+
+
 def interp_players(play, t):
+    """Trayectorias con curvas suaves (Catmull-Rom): sin frenazos en cada punto de paso."""
     keys = play["players"]
     names = set()
     for _, pos in keys:
@@ -125,11 +143,20 @@ def interp_players(play, t):
                 pts.append((kt, last))
         if not pts:
             continue
-        out[n] = pts[0][1] if t <= pts[0][0] else pts[-1][1]
-        for (ta, pa), (tb, pb) in zip(pts, pts[1:]):
+        if t <= pts[0][0]:
+            out[n] = pts[0][1]
+            continue
+        out[n] = pts[-1][1]
+        for i in range(len(pts) - 1):
+            (ta, pa), (tb, pb) = pts[i], pts[i + 1]
             if ta <= t <= tb:
-                u = smooth((t - ta) / (tb - ta)) if tb > ta else 1
-                out[n] = (pa[0] + (pb[0] - pa[0]) * u, pa[1] + (pb[1] - pa[1]) * u)
+                if tb <= ta or pa == pb:
+                    out[n] = pa
+                    break
+                pm = pts[i - 1][1] if i > 0 else pa
+                pn = pts[i + 2][1] if i + 2 < len(pts) else pb
+                u = _ease((t - ta) / (tb - ta), pm == pa, pn == pb)
+                out[n] = _catmull(pm, pa, pb, pn, u)
                 break
     return out
 
@@ -150,33 +177,60 @@ def interp_ball(play, t):
     return None
 
 
+def ball_event(k):
+    """Tipo de sonido de un punto de la trayectoria de la bola."""
+    _, x, y, z = k[:4]
+    if y <= 0.15 or y >= 19.85 or x <= 0.05 or x >= 9.95:
+        return "glass"
+    if z <= 0.05:
+        return "bounce"
+    return "hit"
+
+
 # ---------------------------------------------------------------- capas animadas
-def hatched_zone(layer, poly, color, alpha):
+_ZONE_CACHE = {}
+
+
+def zone_layer(poly, color):
+    key = (tuple(map(tuple, poly)), color)
+    if key in _ZONE_CACHE:
+        return _ZONE_CACHE[key]
     pts = [P(*p) for p in poly]
-    mask = Image.new("L", (W, H), 0)
-    ImageDraw.Draw(mask).polygon(pts, fill=255)
-    hatch = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    x0, y0 = int(max(0, min(xs) - 6)), int(max(0, min(ys) - 6))
+    x1, y1 = int(min(W, max(xs) + 6)), int(min(H, max(ys) + 6))
+    lp = [(px - x0, py - y0) for px, py in pts]
+    w, h = x1 - x0, y1 - y0
+    mask = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(mask).polygon(lp, fill=255)
+    hatch = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     hd = ImageDraw.Draw(hatch)
-    hd.polygon(pts, fill=color + (int(45 * alpha),))
-    xs = [p[0] for p in pts]
-    ys = [p[1] for p in pts]
-    for k in range(int(min(xs) - (max(ys) - min(ys))), int(max(xs)) + 1, 16):
-        hd.line(((k, max(ys)), (k + (max(ys) - min(ys)), min(ys))), fill=color + (int(120 * alpha),), width=3)
-    layer.alpha_composite(Image.composite(hatch, Image.new("RGBA", (W, H), (0, 0, 0, 0)), mask))
-    ld = ImageDraw.Draw(layer)
-    for a, b in zip(pts, pts[1:] + pts[:1]):
-        dashed(ld, a, b, color + (int(230 * alpha),), width=4, dash=14, gap=9)
+    hd.polygon(lp, fill=color + (45,))
+    for k in range(-h, w + 1, 16):
+        hd.line(((k, h), (k + h, 0)), fill=color + (120,), width=3)
+    img = Image.composite(hatch, Image.new("RGBA", (w, h), (0, 0, 0, 0)), mask)
+    ld = ImageDraw.Draw(img)
+    for a, b in zip(lp, lp[1:] + lp[:1]):
+        dashed(ld, a, b, color + (230,), width=4, dash=14, gap=9)
+    _ZONE_CACHE[key] = (img, (x0, y0))
+    return _ZONE_CACHE[key]
 
 
-def player(layer, x, y, color, label=None):
-    d = ImageDraw.Draw(layer)
-    r = 0.62
+def fade(img, a):
+    if a >= 0.999:
+        return img
+    out = img.copy()
+    out.putalpha(img.getchannel("A").point(lambda v: int(v * a)))
+    return out
+
+
+def player(d, x, y, color, label=None, pulse=0.0):
+    r = 0.62 * (1 + 0.05 * pulse)
     cx, cy = P(x, y)
     rx = (P(x + r, y)[0] - P(x - r, y)[0]) / 2
     ry = (P(x, y + r)[1] - P(x, y - r)[1]) / 2
     top = P(x, y, 2.6)[1]
-    # columna de luz
-    steps = 14
+    steps = 12
     for i in range(steps):
         y0 = cy - (cy - top) * i / steps
         y1 = cy - (cy - top) * (i + 1) / steps
@@ -208,55 +262,57 @@ def arrow(d, a, b, color, g):
     d.polygon([tip, left, right], fill=color + (255,))
 
 
-def draw_play(base, play, t, ball_hist):
+def draw_scene(base, play, t, pos, ball, trail, rings, ts):
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     for z in play.get("zones", []):
         if t >= z["t"]:
-            hatched_zone(layer, z["poly"], COLORS[z["color"]], smooth((t - z["t"]) / 0.12))
+            img, at = zone_layer(z["poly"], COLORS[z["color"]])
+            g = smooth((t - z["t"]) / 0.12)
+            layer.alpha_composite(fade(img, g), at)
     d = ImageDraw.Draw(layer)
     for a in play.get("arrows", []):
         if t >= a["t"]:
             arrow(d, a["from"], a["to"], COLORS[a.get("color", "white")], smooth((t - a["t"]) / 0.12))
-
-    pos = interp_players(play, t)
-    b = interp_ball(play, t)
-    # sombra de la bola (bajo los jugadores)
-    if b:
-        sx, sy = P(b[0], b[1])
-        rr = max(6, 0.2 * F / (CAM_Y - b[1]))
+    if ball:
+        sx, sy = P(ball[0], ball[1])
+        rr = max(6, 0.2 * F / (CAM_Y - ball[1]))
         d.ellipse((sx - rr, sy - rr * 0.7, sx + rr, sy + rr * 0.7), fill=(0, 0, 0, 140))
-    # jugadores: primero los lejanos
-    for name in sorted(pos, key=lambda n: pos[n][1]):
+    for i, name in enumerate(sorted(pos, key=lambda n: pos[n][1])):
         x, y = pos[name]
-        player(layer, x, y, GREEN if name.startswith("A") else RED, "TÚ" if name == "A1" else None)
-
-    if b:
-        ball_hist.append(P(*b))
-        del ball_hist[:-9]
-        pts = ball_hist
-        for i in range(1, len(pts)):
-            a_ = int(255 * i / len(pts))
-            d.line((pts[i - 1], pts[i]), fill=YELLOW + (a_,), width=2 + i // 2)
-        bx, by = pts[-1]
-        br = max(10, 0.17 * F / (CAM_Y - b[1]) * (1 + b[2] * 0.06))
+        player(d, x, y, GREEN if name.startswith("A") else RED, "TÚ" if name == "A1" else None,
+               pulse=math.sin(ts * 5.0 + i * 1.7))
+    # destellos de golpe
+    for (rx, ry, rz, t0) in rings:
+        age = ts - t0
+        if 0 <= age < 0.35:
+            cx, cy = P(rx, ry, rz)
+            rad = 14 + age * 260
+            a = int(220 * (1 - age / 0.35))
+            d.ellipse((cx - rad, cy - rad * 0.8, cx + rad, cy + rad * 0.8), outline=YELLOW + (a,), width=5)
+    if ball:
+        n = len(trail)
+        for i in range(1, n):
+            a_ = int(230 * i / n)
+            d.line((trail[i - 1], trail[i]), fill=YELLOW + (a_,), width=2 + (5 * i) // n)
+        bx, by = trail[-1]
+        br = max(10, 0.17 * F / (CAM_Y - ball[1]) * (1 + ball[2] * 0.06))
         d.ellipse((bx - br * 2.2, by - br * 2.2, bx + br * 2.2, by + br * 2.2), fill=BALL + (50,))
         d.ellipse((bx - br, by - br, bx + br, by + br), fill=BALL + (255,), outline=(90, 110, 0, 255), width=2)
-    else:
-        ball_hist.clear()
-
     for lb in play.get("labels", []):
         if t >= lb["t"]:
-            g = smooth((t - lb["t"]) / 0.08)
-            f = font(int(40 + 8 * g))
+            age = (t - lb["t"]) * play.get("secs", 3.0)
+            g = smooth(age / 0.12)
+            sc = 1 + 0.35 * math.exp(-age * 9) * math.cos(age * 18)  # rebote
+            f = font(max(10, int(46 * sc)))
             col = COLORS[lb.get("color", "white")]
             d.text(P(*lb["at"]), lb["text"], font=f, fill=col + (int(255 * g),), anchor="mm",
-                   stroke_width=5, stroke_fill=(5, 10, 20, int(255 * g)))
+                   stroke_width=6, stroke_fill=(5, 10, 20, int(255 * g)))
     out = base.copy()
     out.paste(layer, (0, 0), layer)
     return out
 
 
-# ---------------------------------------------------------------- texto de cabecera
+# ---------------------------------------------------------------- texto
 def rich_tokens(text):
     """'¿Le quitas la bola a tu *pareja*?' -> [(palabra, resaltada), ...]"""
     toks = []
@@ -267,7 +323,11 @@ def rich_tokens(text):
     return toks
 
 
-@lru_cache(maxsize=128)
+def _norm(w):
+    return re.sub(r"[^\wáéíóúñü]", "", w.lower())
+
+
+@lru_cache(maxsize=64)
 def headline_img(text, size, sub=""):
     f = font(size)
     toks = rich_tokens(text)
@@ -295,67 +355,208 @@ def headline_img(text, size, sub=""):
         x = (W - tw) / 2
         for w, hl, ww in ln:
             d.text((x, y), w, font=f, fill=(GREEN if hl else WHITE) + (255,),
-                   stroke_width=5, stroke_fill=(5, 10, 20, 255))
+                   stroke_width=6, stroke_fill=(5, 10, 20, 255))
             x += ww + space
         y += lh
     return img
 
 
+@lru_cache(maxsize=32)
+def label_img(text):
+    img = Image.new("RGBA", (W, 60), (0, 0, 0, 0))
+    ImageDraw.Draw(img).text((W / 2, 30), text, font=font(32), fill=GREEN + (255,), anchor="mm")
+    return img
+
+
+def caption_chunks(words, keywords):
+    """Agrupa las palabras habladas en trozos de 1 a 3 palabras."""
+    chunks, cur = [], []
+    for st, en, w in words:
+        cur.append((st, en, w))
+        txt = " ".join(x[2] for x in cur)
+        if len(cur) >= 3 or len(txt) >= 15 or re.search(r"[.,;:?!¡¿]$", w):
+            chunks.append(cur)
+            cur = []
+    if cur:
+        chunks.append(cur)
+    out = []
+    for i, ch in enumerate(chunks):
+        start = ch[0][0]
+        end = chunks[i + 1][0][0] if i + 1 < len(chunks) else ch[-1][1] + 0.6
+        out.append({"start": start, "end": end, "words": [(st, w, _norm(w) in keywords) for st, _, w in ch]})
+    return out
+
+
+@lru_cache(maxsize=512)
+def caption_img(words, active):
+    """words: tupla de (palabra, clave). active: índice de la palabra que suena."""
+    f = font(96)
+    space = f.getlength(" ")
+    ws = [(w.upper(), k, f.getlength(w.upper())) for w, k in words]
+    total = sum(x[2] for x in ws) + space * (len(ws) - 1)
+    scale = min(1.0, (W - 150) / total) if total else 1
+    img = Image.new("RGBA", (W, 200), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    fs = font(int(96 * scale))
+    ws = [(w, k, fs.getlength(w)) for w, k, _ in ws]
+    total = sum(x[2] for x in ws) + fs.getlength(" ") * (len(ws) - 1)
+    x = (W - total) / 2
+    for i, (w, k, ww) in enumerate(ws):
+        col = GREEN if k else (YELLOW if i == active else WHITE)
+        if k and i == active:
+            d.rounded_rectangle((x - 14, 34, x + ww + 14, 166), 22, fill=GREEN + (255,))
+            col = (5, 10, 20)
+        d.text((x, 100), w, font=fs, fill=col + (255,), anchor="lm",
+               stroke_width=0 if (k and i == active) else 8, stroke_fill=(5, 10, 20, 255))
+        x += ww + fs.getlength(" ")
+    return img
+
+
+def pop_scale(age):
+    """Escala con rebote al aparecer: 0.7 -> 1.08 -> 1.0"""
+    if age >= 0.22:
+        return 1.0
+    u = age / 0.22
+    return 0.7 + 0.3 * (1 - (1 - u) ** 3) + 0.12 * math.sin(math.pi * u)
+
+
+def paste_scaled(dst, img, cx, cy, s, alpha=1.0):
+    if s != 1.0:
+        img = img.resize((max(1, int(img.width * s)), max(1, int(img.height * s))), Image.BILINEAR)
+    img = fade(img, alpha)
+    dst.paste(img, (int(cx - img.width / 2), int(cy - img.height / 2)), img)
+
+
+# ---------------------------------------------------------------- cámara
+def camera(img, zoom, fx, fy):
+    if abs(zoom - 1) < 1e-3:
+        return img
+    w, h = W / zoom, H / zoom
+    x0 = min(max(fx - w / 2, 0), W - w)
+    y0 = min(max(fy - h / 2, 0), H - h)
+    return img.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + w, y0 + h))
+
+
 # ---------------------------------------------------------------- vídeo
-PLAY_HOLD = 0.9  # pausa al final de cada jugada antes de repetirla
+PLAY_HOLD = 0.9    # pausa al final de cada jugada antes de repetirla
+BLEND = 0.35       # segundos para enlazar posiciones al cambiar de jugada o repetirla
+KEYWORDS = {"globo", "red", "pared", "centro", "juntos", "bandeja", "chiquita", "volea", "saque", "resto",
+            "cristal", "hueco", "diagonal", "cruzado", "profundo", "profunda", "zona", "pies", "cambio",
+            "paciencia", "mía", "tuya", "sube", "subid", "bajad", "remate", "bajada"}
 
 
-def render_video(segments, series_label, handle, audio_path, out_path):
-    """segments: dicts con play, mirror, text, headline, start, dur."""
+def render_video(segments, series_label, handle, out_path):
+    """Renderiza el vídeo SIN audio. Devuelve la lista de eventos de sonido [(segundo, tipo)].
+
+    segments: dicts con play, mirror, text, headline, start, dur, words [(ini, fin, palabra)] relativos al segmento.
+    """
     base = court_background(handle)
     total = segments[-1]["start"] + segments[-1]["dur"]
     nframes = int(math.ceil(total * FPS))
-    cmd = [
-        "ffmpeg", "-y", "-loglevel", "error",
-        "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-        "-i", str(audio_path),
-        "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
-        "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart",
-        str(out_path),
-    ]
+    cmd = ["ffmpeg", "-y", "-loglevel", "error",
+           "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+           "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p", str(out_path)]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+
     prepared = []
-    for s in segments:
+    for i, s in enumerate(segments):
         play = PLAYS[s["play"]]
         if s.get("mirror"):
             play = mirror_play(play)
         if s.get("labels"):
             play = dict(play, labels=list(s["labels"]))
-        prepared.append((s, play))
+        kws = set(KEYWORDS)
+        for w, hl in rich_tokens(s.get("headline") or ""):
+            if hl:
+                kws.add(_norm(w))
+        chunks = [] if (i == 0 or not s.get("words")) else caption_chunks(s["words"], frozenset(kws))
+        prepared.append((s, play, chunks))
 
-    hist, seg_i = [], 0
+    events = []
+    seg_i, last_pos, blend_from, blend_t0 = 0, {}, {}, -10.0
+    trail, rings = [], []
+    prev_cycle_t, prev_k = -1.0, -1
+    prev_court, fade_from, fade_t0 = None, None, -10.0
+    focus_x = 540.0
+
     for fi in range(nframes):
         ts = fi / FPS
+        changed = False
         while seg_i < len(prepared) - 1 and ts >= prepared[seg_i + 1][0]["start"]:
             seg_i += 1
-            hist = []
-        s, play = prepared[seg_i]
+            changed = True
+        s, play, chunks = prepared[seg_i]
         local = ts - s["start"]
         secs = play.get("secs", 3.0)
         cl = secs + PLAY_HOLD
         k = int(local // cl)
-        if k > 0 and s["dur"] - k * cl < secs * 0.8:  # no empezar una repetición que no da tiempo a acabar
+        if k > 0 and s["dur"] - k * cl < secs * 0.8:
             k -= 1
         cyc = local - k * cl
-        if cyc < 1 / FPS:
-            hist = []
         t = min(1.0, cyc / secs)
-        img = draw_play(base, play, t, hist)
-        head = s.get("headline") or ""
-        if True:
-            g = smooth(local / 0.25) if head else 1.0
-            size = 72 if seg_i == 0 else 60
-            hi = headline_img(head, size, series_label)
-            if g < 1:
-                hi = hi.copy()
-                hi.putalpha(hi.getchannel("A").point(lambda v: int(v * g)))
-            img.paste(hi, (0, 110), hi)
-        proc.stdin.write(img.tobytes())
+
+        if changed:
+            blend_from, blend_t0 = dict(last_pos), ts
+            fade_from, fade_t0 = prev_court, ts
+            trail, prev_cycle_t, prev_k = [], -1.0, k
+            events.append((max(0.0, ts - 0.12), "whoosh"))
+        elif k != prev_k:
+            blend_from, blend_t0 = dict(last_pos), ts
+            trail, prev_cycle_t, prev_k = [], -1.0, k
+
+        pos = interp_players(play, t)
+        bw = smooth((ts - blend_t0) / BLEND)
+        if bw < 1 and blend_from:
+            pos = {n: (blend_from[n][0] + (p[0] - blend_from[n][0]) * bw,
+                       blend_from[n][1] + (p[1] - blend_from[n][1]) * bw) if n in blend_from else p
+                   for n, p in pos.items()}
+        last_pos = dict(pos)
+        # balanceo suave de los jugadores (parecen vivos)
+        pos_draw = {n: (x + 0.07 * math.sin(ts * 3.1 + ord(n[1]) * 1.3), y + 0.05 * math.sin(ts * 2.3 + ord(n[1]) * 0.7))
+                    for n, (x, y) in pos.items()}
+
+        ball = interp_ball(play, t) if bw >= 0.6 else None
+        for kf in play.get("ball") or []:
+            if prev_cycle_t < kf[0] <= t:
+                ev = ball_event(kf)
+                events.append((ts, ev))
+                if ev in ("hit", "glass"):
+                    rings.append((kf[1], kf[2], kf[3], ts))
+        prev_cycle_t = t
+        rings = [r for r in rings if ts - r[3] < 0.4]
+        if ball:
+            trail.append(P(*ball))
+            del trail[:-16]
+        else:
+            trail = []
+
+        court = draw_scene(base, play, t, pos_draw, ball, trail, rings, ts)
+        if fade_from is not None and ts - fade_t0 < 0.2:
+            court = Image.blend(fade_from, court, smooth((ts - fade_t0) / 0.2))
+        prev_court = court
+
+        # cámara: golpe de zoom al empezar cada frase y acercamiento lento
+        punch = 0.07 * math.exp(-local * 7)
+        zoom = 1.0 + punch + 0.05 * min(1.0, local / max(s["dur"], 0.1))
+        target_x = trail[-1][0] if trail else 540.0
+        focus_x += (target_x - focus_x) * 0.04
+        frame = camera(court, zoom, 540 + (focus_x - 540) * 0.5, 1120)
+
+        # texto
+        frame = frame.convert("RGBA")
+        frame.alpha_composite(label_img(series_label), (0, 70))
+        head = s.get("headline")
+        if head and (seg_i == 0 or not chunks):
+            hi = headline_img(head, 84 if seg_i == 0 else 66)
+            paste_scaled(frame, hi, W / 2, 140 + hi.height / 2, pop_scale(local), smooth(local / 0.15))
+        for ch in chunks:
+            if ch["start"] <= local < ch["end"]:
+                active = max(i for i, (st, _, _) in enumerate(ch["words"]) if st <= local or i == 0)
+                ci = caption_img(tuple((w, kk) for _, w, kk in ch["words"]), active)
+                paste_scaled(frame, ci, W / 2, 270, pop_scale(local - ch["start"]))
+                break
+        proc.stdin.write(frame.convert("RGB").tobytes())
     proc.stdin.close()
     if proc.wait() != 0:
         raise RuntimeError("ffmpeg falló al codificar el vídeo")
+    return events

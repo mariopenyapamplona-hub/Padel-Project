@@ -8,6 +8,7 @@ import argparse
 import datetime as dt
 import json
 import random
+import re
 import subprocess
 import tempfile
 import wave
@@ -16,9 +17,10 @@ from pathlib import Path
 from . import tts
 from .plays import PLAYS
 from .render import render_video
+from .sfx import build_track
 
 ROOT = Path(__file__).resolve().parent.parent
-GAP = 0.35   # silencio entre frases (s)
+GAP = 0.2    # silencio entre frases (s): ritmo ágil
 LEAD = 0.25  # silencio inicial
 
 
@@ -49,7 +51,7 @@ def validate(ep):
 
 def build_segments(ep, next_title):
     segs = [dict(s) for s in ep["segments"]]
-    segs[0].setdefault("headline", ep.get("hook") or ep["title"])
+    segs[0]["headline"] = ep.get("hook") or segs[0].get("headline") or ep["title"]
     outro = "Sígueme y lo pones en práctica en tu próximo partido."
     if next_title:
         outro = f"Mañana: {next_title.replace('*', '')}. ¡Sígueme para no perdértelo!"
@@ -75,27 +77,49 @@ def concat_wavs(parts, out):
                 w.writeframes(b"\x00\x00" * pad)
 
 
-def mix_music(voice_wav, out, cfg, seed=0):
+def pick_music(cfg, td, seed):
     mdir = ROOT / "assets" / "music"
-    music = sorted(mdir.glob("*.mp3")) + sorted(p for p in mdir.glob("*.wav"))
-    auto = None
-    if not music and cfg.get("auto_music", True):
+    music = sorted(mdir.glob("*.mp3")) + sorted(mdir.glob("*.wav"))
+    if music:
+        return random.Random(seed).choice(music), None
+    if cfg.get("auto_music", True):
         from .music import make_beat
-        auto = Path(out).with_name("beat.wav")
+        auto = Path(td) / "beat.wav"
         make_beat(auto, seed=seed)
-        music = [auto]
-    if not music:
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(voice_wav), str(out)], check=True)
-        return None
-    track = random.Random(seed).choice(music)
+        return auto, "base automática"
+    return None, None
+
+
+def mix_audio(voice_wav, sfx_wav, out, cfg, td, seed=0):
+    """Voz + efectos + música (que baja sola cuando habla la voz)."""
+    track, label = pick_music(cfg, td, seed)
     vol = cfg.get("music_volume", 0.14)
-    subprocess.run([
-        "ffmpeg", "-y", "-loglevel", "error", "-i", str(voice_wav), "-stream_loop", "-1", "-i", str(track),
-        "-filter_complex",
-        f"[1:a]volume={vol},afade=t=in:d=0.5[m];[0:a][m]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,"
-        "loudnorm=I=-14:TP=-1.5:LRA=11[a]",
-        "-map", "[a]", "-ar", "44100", str(out)], check=True)
-    return "base automática" if track == auto else track.name
+    sfx_vol = cfg.get("sfx_volume", 0.55)
+    inputs = ["-i", str(voice_wav), "-i", str(sfx_wav)]
+    if track:
+        inputs += ["-stream_loop", "-1", "-i", str(track)]
+        fc = (f"[0:a]asplit=2[v][vk];[2:a]volume={vol * 1.6},afade=t=in:d=0.4[m0];"
+              "[m0][vk]sidechaincompress=threshold=0.04:ratio=5:attack=15:release=350[m];"
+              f"[1:a]volume={sfx_vol}[s];[v][s][m]amix=inputs=3:duration=first:dropout_transition=0:normalize=0,"
+              "loudnorm=I=-14:TP=-1.5:LRA=11[a]")
+    else:
+        fc = (f"[1:a]volume={sfx_vol}[s];[0:a][s]amix=inputs=2:duration=first:normalize=0,"
+              "loudnorm=I=-14:TP=-1.5:LRA=11[a]")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", fc,
+                    "-map", "[a]", "-ar", "44100", str(out)], check=True)
+    return label or (track.name if track else None)
+
+
+def prosody(i, n_segs, cfg):
+    """Más energía en el gancho y en el cierre."""
+    def num(v):
+        return int(re.sub(r"[^-0-9]", "", v) or 0)
+    rate, pitch = num(cfg.get("rate", "+15%")), num(cfg.get("pitch", "+4Hz"))
+    if i == 0:
+        rate, pitch = rate + 6, pitch + 5
+    elif i == n_segs - 1:
+        rate, pitch = rate + 4, pitch + 3
+    return f"{rate:+d}%", f"{pitch:+d}Hz"
 
 
 def series_label(ep, n, cfg):
@@ -137,22 +161,31 @@ def make(n, out_dir=None, engine="auto"):
         parts, start, engines = [], LEAD, set()
         for i, s in enumerate(segs):
             wav = td / f"s{i:02d}.wav"
-            engines.add(tts.synth(s["text"], wav, cfg.get("voice", "es-ES-AlvaroNeural"),
-                                  cfg.get("rate", "+15%"), engine, cfg.get("pitch", "+4Hz")))
+            rate, pitch = prosody(i, len(segs), cfg)
+            eng, words = tts.synth(s["text"], wav, cfg.get("voice", "es-ES-AlvaroNeural"), rate, engine, pitch)
+            engines.add(eng)
             d = tts.duration(wav) + GAP
             if i == len(segs) - 1:
                 d += 0.8  # cierre
-            s["start"], s["dur"] = start, d
+            s["start"], s["dur"], s["words"] = start, d, words
             start += d
             parts.append((wav, d))
         segs[0]["dur"] += LEAD
         segs[0]["start"] = 0.0
+        segs[0]["words"] = [(a + LEAD, b + LEAD, w) for a, b, w in segs[0]["words"]]
         voice = td / "voice.wav"
         concat_wavs(parts, voice)
+        silent = td / "video.mp4"
+        events = render_video(segs, series_label(ep, n, cfg), cfg.get("handle", ""), silent)
+        sfx_wav = td / "sfx.wav"
+        build_track(events, start, sfx_wav)
         audio = td / "audio.wav"
-        music = mix_music(voice, audio, cfg, seed=n)
-        print(f"  voz: {', '.join(sorted(engines))}; música: {music or 'ninguna'}; duración: {start:.1f}s")
-        render_video(segs, series_label(ep, n, cfg), cfg.get("handle", ""), audio, mp4)
+        music = mix_audio(voice, sfx_wav, audio, cfg, td, seed=n)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent), "-i", str(audio),
+                        "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart",
+                        str(mp4)], check=True)
+        print(f"  voz: {', '.join(sorted(engines))}; música: {music or 'ninguna'}; "
+              f"efectos: {len(events)}; duración: {start:.1f}s")
 
     caption = caption_text(ep, n, cfg)
     (out_dir / f"{slug}.txt").write_text(caption + "\n", encoding="utf-8")

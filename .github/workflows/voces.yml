@@ -1,0 +1,28 @@
+name: Muestras de voz
+
+on:
+  push:
+    branches: [main]
+    paths: ["src/voice_samples.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  voces:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install edge-tts
+      - run: python -m src.voice_samples voces
+      - name: Publicar en Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete voces -y --cleanup-tag 2>/dev/null || true
+          gh release create voces voces/* --title "Muestras de voz" --notes-file voces/LEEME.txt --prerelease
