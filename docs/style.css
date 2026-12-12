@@ -1,0 +1,11 @@
+:root{color-scheme:dark}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1626;color:#e8f0ff;line-height:1.55}
+main{max-width:720px;margin:0 auto;padding:40px 22px 80px}
+h1{font-size:2rem;margin:.2em 0}h2{font-size:1.2rem;margin-top:2em;color:#58d6ec}
+a{color:#18e2a0}.logo{width:96px;height:96px;border-radius:50%;display:block;margin-bottom:12px}
+.card{background:#10263f;border:1px solid #1f4363;border-radius:14px;padding:18px 20px;margin:18px 0}
+code,.code{font-family:ui-monospace,Menlo,monospace;background:#071120;padding:.2em .45em;border-radius:6px;word-break:break-all}
+.code{display:block;padding:14px;font-size:1.05rem;margin:10px 0}
+button,.btn{background:#18e2a0;color:#05111e;border:0;border-radius:10px;padding:12px 18px;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;display:inline-block}
+input{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #1f4363;background:#071120;color:#e8f0ff;font-size:1rem;margin:8px 0 12px}
+small,.muted{color:#8fa6c3}

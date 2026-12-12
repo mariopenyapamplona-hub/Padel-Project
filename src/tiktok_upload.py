@@ -51,9 +51,17 @@ def access_token():
     }, form=True)
     if "access_token" not in r:
         raise RuntimeError(f"No se pudo renovar el token: {r}")
-    if r.get("refresh_token") and r["refresh_token"] != os.environ["TIKTOK_REFRESH_TOKEN"]:
-        print("::warning::TikTok ha emitido un refresh_token nuevo. Actualiza el secreto TIKTOK_REFRESH_TOKEN "
-              "ejecutando de nuevo src/tiktok_auth.py si la subida empieza a fallar.")
+    print(f"::add-mask::{r['access_token']}")
+    new = r.get("refresh_token")
+    if new and new != os.environ["TIKTOK_REFRESH_TOKEN"]:
+        print(f"::add-mask::{new}")
+        if os.environ.get("GH_TOKEN"):
+            import subprocess
+            subprocess.run(["gh", "secret", "set", "TIKTOK_REFRESH_TOKEN", "--body", new], check=True)
+            print("  token de TikTok renovado y guardado")
+        else:
+            print("::warning::TikTok ha renovado el token pero falta GH_PAT para guardarlo; "
+                  "si la subida falla, vuelve a conectar TikTok.")
     return r["access_token"]
 
 
@@ -79,8 +87,19 @@ def upload(video, caption, mode="inbox", privacy="SELF_ONLY"):
     up_url, pid = r["data"]["upload_url"], r["data"]["publish_id"]
     _req("PUT", up_url, Path(video).read_bytes(),
          {"Content-Type": "video/mp4", "Content-Range": f"bytes 0-{size - 1}/{size}"})
-    st = _req("POST", f"{API}/v2/post/publish/status/fetch/", {"publish_id": pid}, auth)
-    print(f"  TikTok OK ({mode}); publish_id={pid}; estado={st.get('data', {}).get('status')}")
+    import time
+    status = "?"
+    for _ in range(12):
+        st = _req("POST", f"{API}/v2/post/publish/status/fetch/", {"publish_id": pid}, auth)
+        status = st.get("data", {}).get("status", "?")
+        if status in ("SEND_TO_USER_INBOX", "PUBLISH_COMPLETE", "FAILED"):
+            break
+        time.sleep(10)
+    if status == "FAILED":
+        raise RuntimeError(f"TikTok marcó la subida como fallida: {st.get('data', {}).get('fail_reason')}")
+    msg = {"SEND_TO_USER_INBOX": "enviado a tu bandeja de TikTok: ábrelo desde la notificación y publícalo",
+           "PUBLISH_COMPLETE": "publicado"}.get(status, status)
+    print(f"  TikTok ({mode}): {msg}")
 
 
 def main():

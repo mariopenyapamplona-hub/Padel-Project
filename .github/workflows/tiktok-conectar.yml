@@ -1,0 +1,27 @@
+name: Conectar TikTok
+
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "Código que te muestra la página de retorno (caduca en minutos)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  conectar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ocultar el código en el registro
+        run: echo "::add-mask::${{ inputs.code }}"
+      - name: Canjear el código y guardar el token
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+          CODE: ${{ inputs.code }}
+        run: python3 -m src.tiktok_connect "$CODE"

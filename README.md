@@ -45,17 +45,9 @@ TikTok **no permite** que un programa publique vídeos **públicos** en tu cuent
 
 ❌ **No recomiendo** los "bots" que suben vídeos con tus cookies o simulando un navegador: incumplen las normas de TikTok y pueden acabar con tu cuenta bloqueada.
 
-### Configurar la API (opciones B y C)
+### Configurar la subida automática
 
-1. Entra en <https://developers.tiktok.com> con tu cuenta y crea una app (gratis).
-2. Añade los productos **Login Kit** y **Content Posting API** y los permisos `video.upload` y `video.publish`.
-3. TikTok pide una web, términos y privacidad. Puedes usar GitHub Pages de este mismo repositorio (`https://mariopenyapamplona-hub.github.io/Padel-Project/`) y ponerla también como **Redirect URI**.
-4. Mientras la app esté en revisión, puedes probarla en **Sandbox** añadiendo tu cuenta como usuario de prueba.
-5. En tu ordenador, ejecuta `python src/tiktok_auth.py` y sigue los pasos. Te dará un `refresh_token`.
-6. En GitHub → *Settings* → *Secrets and variables* → *Actions*, crea los secretos `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET` y `TIKTOK_REFRESH_TOKEN`.
-7. En `config.json` → `tiktok.mode`, elige `"inbox"` (B) o `"direct"` (C).
-
-Si no hay secretos, este paso se salta sin error y el vídeo sigue en Releases.
+Sigue la guía paso a paso: **[GUIA-TIKTOK.md](GUIA-TIKTOK.md)**. La web que pide TikTok (privacidad, términos y página de retorno) está en `docs/` y se publica con GitHub Pages. El token de TikTok se guarda y se renueva solo.
 
 ## Personalizar
 

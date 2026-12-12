@@ -24,5 +24,10 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          ls -la voces
           gh release delete voces -y --cleanup-tag 2>/dev/null || true
-          gh release create voces voces/* --title "Muestras de voz" --notes-file voces/LEEME.txt --prerelease
+          sleep 3
+          gh release create voces --title "Muestras de voz" --notes-file voces/LEEME.txt --target main
+          for f in voces/*.mp3; do
+            for i in 1 2 3; do gh release upload voces "$f" --clobber && break; sleep 5; done
+          done

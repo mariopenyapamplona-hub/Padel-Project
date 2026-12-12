@@ -9,7 +9,7 @@ from pathlib import Path
 import edge_tts
 
 TEXT = ("¿Siempre acabas defendiendo en el fondo? ¡Hoy te enseño a subir a la red como un profesional! "
-        "Es súper práctico para tu partido de esta semana.")
+        "Es súper práctico para tu partido de esta semana.")  # frase de muestra
 
 EXTRA = ["en-US-AndrewMultilingualNeural", "en-US-BrianMultilingualNeural", "en-US-AvaMultilingualNeural",
          "en-US-EmmaMultilingualNeural", "fr-FR-RemyMultilingualNeural", "it-IT-GiuseppeMultilingualNeural"]

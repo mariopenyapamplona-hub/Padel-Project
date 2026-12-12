@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TikTok conectado · EasyPadel Publisher</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1 id="title">Casi listo</h1>
+  <div id="ok" hidden>
+    <p>Paso 2 de 2. Copia este código. <strong>Caduca en pocos minutos</strong>, así que hazlo ya:</p>
+    <span class="code" id="code"></span>
+    <button id="copy">Copiar código</button>
+    <div class="card">
+      <ol>
+        <li>Abre <a id="wf" target="_blank" rel="noopener">el workflow «Conectar TikTok» en GitHub</a>.</li>
+        <li>Pulsa <strong>Run workflow</strong>, pega el código y pulsa el botón verde <strong>Run workflow</strong>.</li>
+        <li>Cuando salga en verde, TikTok ya está conectado. Los vídeos se subirán solos cada día.</li>
+      </ol>
+    </div>
+  </div>
+  <div id="err" hidden class="card"></div>
+  <p><a href="index.html">← Inicio</a></p>
+</main>
+<script>
+  const q = new URLSearchParams(location.search);
+  const code = q.get('code'), state = q.get('state'), error = q.get('error');
+  const saved = sessionStorage.getItem('tiktok_state');
+  document.getElementById('wf').href =
+    'https://github.com/mariopenyapamplona-hub/Padel-Project/actions/workflows/tiktok-conectar.yml';
+  if (code && (!saved || saved === state)) {
+    document.getElementById('ok').hidden = false;
+    document.getElementById('code').textContent = code;
+    document.getElementById('copy').onclick = async () => {
+      await navigator.clipboard.writeText(code);
+      document.getElementById('copy').textContent = '¡Copiado!';
+    };
+  } else {
+    document.getElementById('title').textContent = 'No se pudo conectar';
+    const e = document.getElementById('err');
+    e.hidden = false;
+    e.textContent = error ? ('TikTok respondió: ' + error + ' ' + (q.get('error_description') || ''))
+                          : 'Falta el código o no coincide la sesión. Vuelve a empezar desde «Conectar TikTok».';
+  }
+</script>
+</body>
+</html>

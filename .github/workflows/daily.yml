@@ -70,12 +70,13 @@ jobs:
           retention-days: 30
 
       - name: Subir a TikTok (si hay credenciales)
-        if: steps.make.outputs.slug != ''
+        if: steps.make.outputs.slug != '' && github.event_name != 'push'
         continue-on-error: true
         env:
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
         run: python -m src.tiktok_upload "output/${{ steps.make.outputs.slug }}.json"
 
       - name: Guardar guiones generados y registro

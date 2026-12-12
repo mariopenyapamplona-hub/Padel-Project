@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conectar TikTok · EasyPadel Publisher</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Conectar TikTok</h1>
+  <p>Paso 1 de 2. Pega el <strong>Client key</strong> de tu app de TikTok. Lo encontrarás en
+  developers.tiktok.com → tu app → <em>App details</em>. El Client key no es secreto; el Client secret
+  <strong>no</strong> lo pegues aquí.</p>
+  <div class="card">
+    <label for="ck">Client key</label>
+    <input id="ck" placeholder="p. ej. awx1y2z3..." autocomplete="off">
+    <button id="go">Conectar con TikTok</button>
+    <p><small>Te llevará a TikTok para dar permiso a tu propia app. Al volver verás un código.</small></p>
+  </div>
+  <p><a href="index.html">← Inicio</a></p>
+</main>
+<script>
+  const ck = document.getElementById('ck');
+  ck.value = localStorage.getItem('tiktok_client_key') || '';
+  document.getElementById('go').onclick = () => {
+    const key = ck.value.trim();
+    if (!key) { ck.focus(); return; }
+    localStorage.setItem('tiktok_client_key', key);
+    const state = crypto.getRandomValues(new Uint32Array(2)).join('');
+    sessionStorage.setItem('tiktok_state', state);
+    const redirect = new URL('callback.html', location.href).href;
+    const url = 'https://www.tiktok.com/v2/auth/authorize/?' + new URLSearchParams({
+      client_key: key,
+      scope: 'user.info.basic,video.upload,video.publish',
+      response_type: 'code',
+      redirect_uri: redirect,
+      state: state
+    });
+    location.href = url;
+  };
+</script>
+</body>
+</html>
